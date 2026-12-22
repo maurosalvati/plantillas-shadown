@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Salí del salón con ganas de mostrarte | Salón Durazno</title>
+<meta name="description" content="Salón de belleza: color, corte, tratamientos, uñas y cejas con turnos por WhatsApp.">
+<meta property="og:title" content="Salón Durazno">
+<meta property="og:description" content="Salí del salón con ganas de mostrarte. Turnos por WhatsApp.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Salón Durazno","description":"color, corte, tratamientos, uñas y cejas."}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* ===== AJUSTES RÁPIDOS: colores y tipografías ===== */
+/* Layout: bloques redondeados de color, servicios según el momento, barra fija de reserva */
+:root{--bg:#fff3ec;--card:#fff;--ink:#4a102a;--soft:#74405a;--band:#ffd9c7;--link:#a52a4c;
+--berry:#5a1634;--coral:#ff8a65;--mango:#ffc247;--on-warm:#3d0b22;
+--f-title:"Bricolage Grotesque","Trebuchet MS",sans-serif;--f-text:"Figtree",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0f1d;--card:#3a1829;--ink:#fff1ea;--soft:#e6c4c9;--band:#4a1f33;--link:#ffb59c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a0f1d;--card:#3a1829;--ink:#fff1ea;--soft:#e6c4c9;--band:#4a1f33;--link:#ffb59c;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-text)}
+.w{max-width:68rem;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--f-title);line-height:1.05;margin:0;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(2.5rem,8vw,4.6rem)}h2{font-size:clamp(1.9rem,5vw,2.9rem);margin-bottom:1.6rem}p{margin:0}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1rem;flex-wrap:wrap}
+.logo{font:800 1.3rem var(--f-title)}header a{color:var(--link);font-weight:700}
+.cta{display:inline-block;background:var(--mango);color:var(--on-warm);border:0;border-radius:99px;padding:.95rem 1.6rem;font:700 1.05rem var(--f-text);text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--berry)}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--berry)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+section{padding-block:3.5rem}
+.panel{background:var(--coral);color:var(--on-warm);border-radius:28px;padding:clamp(1.4rem,5vw,3.5rem);display:grid;gap:2rem;align-items:center}
+@media(min-width:820px){.panel{grid-template-columns:1.2fr .8fr}}
+.panel>div{display:grid;gap:1.3rem;justify-items:start;min-width:0}.panel p{font-size:1.15rem;font-weight:600;max-width:32rem}
+.panel svg{width:100%;max-width:340px;height:auto;justify-self:center}.panel :focus-visible{outline-color:var(--on-warm)}
+.ex{display:inline-block;justify-self:start;align-self:start;font-size:.74rem;font-weight:400;border:1px dashed currentColor;border-radius:6px;padding:0 .4rem}
+.moods{display:grid;gap:1rem}@media(min-width:760px){.moods{grid-template-columns:1fr 1fr;align-items:start}}
+.mood{background:var(--card);border-radius:20px;padding:1.2rem 1.4rem}.mood summary{font:700 1.35rem var(--f-title);cursor:pointer}
+.mood p{color:var(--soft);margin-top:.6rem}.mood ul{padding-left:1.1rem;margin:.7rem 0 0;font-weight:600}
+.after{margin-top:2rem}
+.band{background:var(--band)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,20rem);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem}
+@media(min-width:820px){.strip{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}}
+figure{margin:0;scroll-snap-align:start;background:var(--card);border-radius:22px;overflow:hidden;min-width:0}figure svg{display:block;width:100%;height:auto;aspect-ratio:300/340}
+figcaption{display:grid;gap:.2rem;padding:1rem}figcaption span{color:var(--soft)}
+.chat{display:grid;gap:1.1rem;max-width:40rem}
+blockquote{margin:0;background:var(--card);border-radius:22px 22px 22px 4px;padding:1.2rem 1.4rem;display:grid;gap:.4rem;width:88%}
+blockquote:nth-child(2){justify-self:end;border-radius:22px 22px 4px 22px}cite{font-style:normal;font-weight:700;color:var(--link)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:1rem;counter-reset:p}@media(min-width:760px){ol{grid-template-columns:repeat(3,1fr)}}
+ol li{counter-increment:p;display:grid;gap:.3rem;align-content:start}ol li::before{content:counter(p);display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--mango);color:var(--on-warm);font:800 1.4rem var(--f-title)}
+.q{background:var(--card);border-radius:16px;padding:1rem 1.3rem;margin-bottom:.7rem;max-width:46rem}.q summary{font-weight:700;cursor:pointer}.q p{color:var(--soft);padding-top:.5rem}
+.form{background:var(--berry);color:#fff1ea;border-radius:28px;padding:clamp(1.4rem,5vw,3rem);display:grid;gap:1.5rem}@media(min-width:800px){.form{grid-template-columns:1fr 1fr}}
+form{display:grid;gap:1rem;min-width:0}label{display:grid;gap:.3rem;font-weight:700}
+input{font:inherit;width:100%;padding:.8rem 1rem;border-radius:12px;border:2px solid #f7a6b4;background:#fff;color:#3d0b22}
+.form :focus-visible{outline-color:#ffc247}.form .cta{justify-self:start;box-shadow:0 4px 0 #ff8a65}
+footer{padding-block:1rem 7rem;color:var(--soft);font-size:.9rem}
+.fix{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<!-- ENCABEZADO -->
+<meta name="robots" content="noindex, follow"><!-- plantilla de vitrina: sacar esta línea en el sitio del cliente -->
+<style id="pulido-shadown">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+a[href*="wa.me"]:hover,button:hover{transform:translateY(-2px)}
+a[href*="wa.me"]:active,button:active{transform:translateY(0)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header.sh-scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.sh-rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.sh-rev.sh-in{opacity:1;transform:none}
+.sh-sello{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#1F2F2F;color:#F5FFFA;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.sh-sello a{background:#20B2AA;color:#1F2F2F;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700}
+.sh-sello button{background:none;border:0;color:#F5FFFA;opacity:.6;cursor:pointer;font-size:16px;padding:0 6px}
+@media (max-width:640px){.sh-sello span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sh-rev{opacity:1;transform:none;transition:none}a,button{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><span class="logo">durazno · salón</span><a href="#contacto">Pedir turno</a></div></header>
+<main>
+<!-- INICIO: propuesta de valor -->
+<div class="w"><div class="panel"><div><h1>Salí del salón con ganas de mostrarte</h1>
+<p>Color, corte, uñas y cejas con alguien que primero te escucha. Reservás por WhatsApp y sabés el valor estimado antes de venir.</p>
+<a class="cta" href="https://wa.me/5490000000000?text=Hola!%20Quiero%20reservar%20un%20turno." target="_blank" rel="noopener">Reservar por WhatsApp</a></div>
+<svg viewBox="0 0 320 340" role="img" aria-label="Ilustración de un perfil con pelo largo ondeado"><circle cx="160" cy="170" r="150" fill="#ffc247"/><path d="M95 305C40 220 55 70 170 55S300 150 255 230S290 300 260 320C190 340 190 270 205 225Z" fill="#5a1634"/><circle cx="150" cy="160" r="62" fill="#ffd9c7"/><path d="M125 210h45v90h-45z" fill="#ffd9c7"/><path d="M88 150C100 80 200 70 218 135C170 140 140 120 130 98C122 125 108 142 88 150Z" fill="#5a1634"/><path d="M118 163q10 8 20 0M165 163q10 8 20 0M135 192q17 14 34 0" fill="none" stroke="#5a1634" stroke-width="4" stroke-linecap="round"/><path d="M70 340q90-80 180 0z" fill="#f7a6b4"/></svg></div></div>
+<!-- SERVICIOS según el momento -->
+<section id="servicios"><div class="w"><h2>¿Qué te pide el cuerpo hoy?</h2><div class="moods"><details class="mood" open><summary>Quiero un cambio</summary><p>Color, balayage o corte nuevo. Primero charlamos qué le conviene a tu pelo.</p><ul><li>Corte y peinado</li><li>Color completo</li><li>Balayage e iluminación</li></ul></details><details class="mood"><summary>Mi pelo pide mimos</summary><p>Para el pelo seco, con frizz o castigado por la tintura.</p><ul><li>Nutrición profunda</li><li>Reconstrucción</li><li>Alisado, previa evaluación</li></ul></details><details class="mood"><summary>Manos y mirada</summary><p>Un rato corto que se nota toda la semana.</p><ul><li>Manicuría y semipermanente</li><li>Pedicuría</li><li>Perfilado de cejas</li></ul></details><details class="mood"><summary>Tengo un evento</summary><p>Casamiento, egreso o esa cena que esperabas.</p><ul><li>Peinado de fiesta</li><li>Maquillaje social</li><li>Prueba previa a combinar</li></ul></details></div><p class="after"><a class="cta" href="https://wa.me/5490000000000?text=Hola!%20Quiero%20reservar%20un%20turno." target="_blank" rel="noopener">Consultar por un servicio</a></p></div></section>
+<!-- TRABAJOS: reemplazar ilustraciones por fotos reales (con autorización) -->
+<section class="band"><div class="w"><h2>Para inspirarte</h2><div class="strip" tabindex="0" aria-label="Galería de trabajos, deslizá para ver más"><figure><svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="340" fill="#ff8a65"/><circle cx="215" cy="90" r="70" fill="#ffc247"/><path d="M40 360C30 200 190 230 150 120S190 40 250 60" fill="none" stroke="#5a1634" stroke-width="22" stroke-linecap="round"/></svg><figcaption><b>Cobrizo luminoso</b><span>Color</span></figcaption></figure><figure><svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="340" fill="#ffc247"/><circle cx="215" cy="90" r="70" fill="#ffd9c7"/><path d="M-10 120C80 40 90 210 170 140S270 230 320 170M-10 220C80 140 90 310 170 240S270 330 320 270" fill="none" stroke="#5a1634" stroke-width="22" stroke-linecap="round"/></svg><figcaption><b>Ondas con movimiento</b><span>Corte y peinado</span></figcaption></figure><figure><svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="340" fill="#f7a6b4"/><circle cx="215" cy="90" r="70" fill="#ff8a65"/><path d="M70 360C60 250 90 190 160 190S250 120 190 90S100 130 160 150" fill="none" stroke="#5a1634" stroke-width="22" stroke-linecap="round"/></svg><figcaption><b>Recogido de fiesta</b><span>Evento</span></figcaption></figure></div></div></section>
+<!-- OPINIONES -->
+<section><div class="w"><h2>Lo que nos escriben</h2><div class="chat"><blockquote><p>Fui por las puntas y me animé al cambio. Me explicaron todo antes de arrancar.</p><cite>Clienta A</cite></blockquote><blockquote><p>Reservé por WhatsApp desde el trabajo, en dos mensajes.</p><cite>Clienta B</cite></blockquote><blockquote><p>Me enseñaron a cuidar el color en casa sin gastar de más.</p><cite>Clienta C</cite></blockquote></div></div></section>
+<!-- CÓMO RESERVAR -->
+<section class="band"><div class="w"><h2>Tu turno en tres pasos</h2><ol><li><b>Escribinos</b><span>Contanos qué querés y qué día te queda cómodo.</span></li><li><b>Confirmamos</b><span>Te pasamos horario, duración y valor estimado.</span></li><li><b>Vení a disfrutar</b><span>Antes de empezar revisamos juntas el resultado posible.</span></li></ol></div></section>
+<!-- PREGUNTAS FRECUENTES -->
+<section><div class="w"><h2>Antes de reservar</h2><details class="q"><summary>¿Cómo reservo un turno?</summary><p>Escribinos por WhatsApp o dejá tus datos en el formulario. El turno queda tomado cuando te lo confirmamos.</p></details><details class="q"><summary>¿Puedo saber el precio antes?</summary><p>Sí. Te pasamos un valor estimado y lo confirmamos después de ver tu pelo, antes de empezar.</p></details><details class="q"><summary>¿Y si no sé qué hacerme?</summary><p>Traé una foto de referencia o vení sin idea. Lo definimos juntas en la evaluación.</p></details><details class="q"><summary>¿Puedo reprogramar?</summary><p>Claro. Avisanos con tiempo por WhatsApp y buscamos otro horario.</p></details></div></section>
+<!-- CONTACTO: 3 campos -->
+<section id="contacto"><div class="w"><div class="form"><div><h2>Guardate un rato para vos</h2><p>Dejanos tres datos y te escribimos para coordinar.</p></div>
+<form id="f"><label>Nombre<input id="nombre" autocomplete="name" required></label><label>WhatsApp<input id="tel" type="tel" autocomplete="tel" required></label><label>¿Qué te querés hacer?<input id="serv" required></label><button class="cta" type="submit">Pedir mi turno</button><p id="ok" role="status"></p></form></div></div></section>
+</main>
+<footer><div class="w"><p><b>Salón Durazno</b></p><p>Sitio por ShadOwn Studio</p></div></footer>
+<a class="cta fix" href="https://wa.me/5490000000000?text=Hola!%20Quiero%20reservar%20un%20turno." target="_blank" rel="noopener">WhatsApp</a>
+<script>
+// Demo: el formulario no envía ni guarda datos. Conectar a un servicio real al publicar.
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Esto es una demo: no se envió nada. En el sitio final, el pedido le llega al salón.';});
+</script>
+<!-- ===== CONFIGURACIÓN DE LA PLANTILLA: cambiá solo estos datos ===== -->
+<script>
+window.NEGOCIO = {
+  nombre: "Salón Durazno",
+  whatsapp: "5500000000000"   // número con código de país, sin + ni espacios
+};
+</script>
+<script>
+(function(){
+  var n = window.NEGOCIO;
+  // Todos los botones de WhatsApp usan el número de arriba
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+    if (a.closest('.sh-sello')) return;
+    a.href = a.href.replace(/wa\.me\/\d*/, 'wa.me/' + n.whatsapp);
+  });
+  // Sombra del encabezado al bajar
+  var h = document.querySelector('header');
+  if (h) addEventListener('scroll', function(){ h.classList.toggle('sh-scrolled', scrollY > 8); }, {passive:true});
+  // Aparición suave de las secciones
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('sh-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('main section, main > article, footer').forEach(function(el, i){ if (i === 0) return; el.classList.add('sh-rev'); io.observe(el); });
+  }
+})();
+</script>
+<!-- Sello de vitrina: borrar este bloque al entregar el sitio al cliente -->
+<div class="sh-sello" role="complementary" aria-label="Plantilla de ShadOwn Studio"><span>Plantilla ShadOwn</span><a href="https://wa.me/5491140962435?text=Hola%20ShadOwn%2C%20quiero%20la%20plantilla%20durazno" rel="noopener">La quiero</a><button type="button" aria-label="Cerrar" onclick="this.parentNode.remove()">×</button></div>
+</body>
+</html>

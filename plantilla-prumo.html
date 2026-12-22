@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Construtora e arquitetura para casas e reformas em sua cidade | Prumo</title>
+<!--
+  DEMO ShadOwn Studio · Construtoras e arquitetura · estilo sóbrio/corporativo · pt-BR
+  EMPRESA FICTÍCIA. Para adaptar a um cliente real:
+    1. Cores e fontes: bloco :root abaixo.
+    2. Textos: cada seção começa com um comentário "=== SEÇÃO ===".
+    3. WhatsApp: buscar e substituir 5500000000000 (NÚMERO DE EXEMPLO, não existe).
+    4. Nome: buscar "Prumo". Cidade: buscar "sua cidade".
+    5. Trocar todos os itens marcados "exemplo – substituir pelo do cliente".
+    6. Ao publicar no domínio do cliente: mover title/meta/JSON-LD para o <head>,
+       usar <html lang="pt-BR">, REMOVER o noindex e a faixa de demonstração.
+-->
+<meta name="description" content="Construtora e escritório de arquitetura para casas, reformas e espaços comerciais em sua cidade. Projeto, orçamento por etapa e obra acompanhada.">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Prumo | Construtora e arquitetura">
+<meta property="og:description" content="Projeto e obra com etapas claras, do primeiro desenho à entrega das chaves.">
+<meta name="theme-color" content="#14263A">
+
+<!-- JSON-LD básico: completar endereço, telefone e área atendida com dados reais -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "GeneralContractor",
+      "name": "Prumo Arquitetura e Construção",
+      "description": "Projeto arquitetônico, construção, reformas e gestão de obra.",
+      "knowsAbout": ["Projeto arquitetônico", "Construção residencial", "Reformas", "Gestão de obra"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Como funciona o orçamento?","acceptedAnswer":{"@type":"Answer","text":"Começa com uma conversa e uma visita ao local. Depois enviamos uma proposta separada por etapa, com o que entra e o que fica de fora."}},
+        {"@type":"Question","name":"Vocês fazem só o projeto ou também a obra?","acceptedAnswer":{"@type":"Answer","text":"Os dois. É possível contratar apenas o projeto, apenas a execução de um projeto existente ou o pacote completo."}},
+        {"@type":"Question","name":"Quem assina a responsabilidade técnica?","acceptedAnswer":{"@type":"Answer","text":"Cada serviço tem um profissional habilitado, com RRT (CAU) ou ART (CREA) emitida conforme o caso."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* Layout: coluna única no celular; no desktop, texto à esquerda e prancha de desenho à direita. */
+/* ============ VARIÁVEIS: ajuste aqui cores e tipografias ============ */
+:root{
+  color-scheme: light;              /* demo de visual único (claro) */
+  --tinta:#14263A;                  /* azul-grafite: textos fortes e blocos escuros */
+  --tinta-2:#46586B;                /* texto secundário */
+  --concreto:#F1F3F2;               /* fundo da página */
+  --papel:#FFFFFF;                  /* superfícies */
+  --linha:#D3D9DC;                  /* divisórias */
+  --ocre:#E5AC36;                   /* destaque (usar sobre fundo escuro ou como fundo) */
+  --ocre-texto:#765000;             /* destaque legível sobre fundo claro */
+  --zap:#0D6B43;                    /* botão WhatsApp (texto branco) */
+  --zap-hover:#095434;
+  --sobre-escuro:#C9D5E0;           /* texto secundário sobre azul */
+  --fonte-titulo:"Archivo","Arial Narrow",Arial,sans-serif;
+  --fonte-texto:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
+  --raio:4px;
+  --largura:1120px;
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--concreto);color:var(--tinta);font:400 1.0625rem/1.6 var(--fonte-texto)}
+h1,h2,h3{font-family:var(--fonte-titulo);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6.4vw,3.35rem);font-weight:700}
+h2{font-size:clamp(1.6rem,4.2vw,2.25rem);font-weight:700}
+h3{font-size:1.18rem;font-weight:600}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+.wrap{width:100%;max-width:calc(var(--largura) + 40px);margin:0 auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:3.75rem}
+.cab{display:grid;gap:.75rem;max-width:40rem;margin-bottom:2.25rem}
+.cab p{color:var(--tinta-2)}
+.pular{position:absolute;left:-999px}
+.pular:focus{left:12px;top:12px;z-index:30;background:var(--papel);padding:.5rem .75rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;line-height:1.3;color:var(--ocre-texto);
+  border:1px dashed currentColor;border-radius:var(--raio);padding:.15rem .45rem}
+
+/* ============ BOTÕES ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;
+  padding:.65rem 1.25rem;border-radius:var(--raio);border:1.5px solid transparent;
+  font:600 1rem/1.2 var(--fonte-titulo);text-decoration:none;cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-zap{background:var(--zap);color:#fff}
+.btn-zap:hover{background:var(--zap-hover)}
+.btn-linha{border-color:var(--tinta);color:var(--tinta);background:transparent}
+.btn-linha:hover{background:var(--tinta);color:#fff}
+
+/* ============ FAIXA DE DEMONSTRAÇÃO + TOPO ============ */
+.faixa{background:var(--ocre);color:var(--tinta);font-size:.875rem;font-weight:600;text-align:center}
+.faixa .wrap{padding-block:.4rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--papel);border-bottom:1px solid var(--linha)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--papel)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.marca{display:flex;align-items:center;gap:.65rem;text-decoration:none;font:700 1.1rem/1.1 var(--fonte-titulo)}
+.marca svg{width:34px;height:34px;flex:none}
+.marca small{display:block;font:400 .78rem/1.3 var(--fonte-texto);color:var(--tinta-2)}
+nav{display:none;gap:1.5rem;font-weight:600}
+nav a{text-decoration:none;padding-block:.5rem;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--ocre)}
+.topo .btn{min-height:42px;padding:.45rem .9rem}
+
+/* ============ INÍCIO (HERO) ============ */
+.hero{background:var(--papel);border-bottom:1px solid var(--linha);padding-block:2.75rem 3rem}
+.hero .wrap{display:grid;gap:2.5rem}
+.hero-texto{display:grid;gap:1.25rem;align-content:start;min-width:0}
+.lead{font-size:1.2rem;color:var(--tinta-2);max-width:34rem}
+.acoes{display:flex;flex-wrap:wrap;gap:.75rem}
+.provas{list-style:none;margin:0;padding:1.1rem 0 0;border-top:1px solid var(--linha);display:grid;gap:.45rem}
+.provas li{display:flex;gap:.6rem;align-items:flex-start;font-weight:600}
+.provas li::before{content:"";width:12px;height:7px;margin-top:.45rem;flex:none;
+  border-left:2.5px solid var(--ocre-texto);border-bottom:2.5px solid var(--ocre-texto);transform:rotate(-45deg)}
+/* prancha de desenho: elevação + carimbo */
+.prancha{margin:0;background:var(--tinta);color:var(--sobre-escuro);padding:14px;border-radius:var(--raio);min-width:0;align-self:center}
+.prancha svg{display:block;width:100%;height:auto;border:1px solid #4A6179}
+.carimbo{display:grid;grid-template-columns:2fr 1fr 1fr;border:1px solid #4A6179;border-top:0;font-size:.85rem}
+.carimbo div{padding:.45rem .6rem;border-left:1px solid #4A6179;min-width:0}
+.carimbo div:first-child{border-left:0}
+.carimbo b{display:block;color:#fff;font-family:var(--fonte-titulo);font-weight:600}
+
+/* ============ SERVIÇOS ============ */
+.servicos{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--linha);border:1px solid var(--linha)}
+.servicos li{background:var(--papel);padding:1.6rem;display:grid;gap:.6rem;align-content:start}
+.servicos p{color:var(--tinta-2)}
+.servicos .entrega{color:var(--tinta);font-size:.97rem;border-top:1px solid var(--linha);padding-top:.7rem}
+
+/* ============ OBRAS ============ */
+.obras{background:var(--papel);border-block:1px solid var(--linha)}
+.galeria{display:grid;gap:1.5rem}
+.obra{margin:0;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;background:var(--papel)}
+.obra svg{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.obra figcaption{padding:1.1rem 1.2rem 1.3rem;display:grid;gap:.5rem;justify-items:start}
+.obra p{color:var(--tinta-2)}
+
+/* ============ ETAPAS ============ */
+.etapas{list-style:none;margin:0;padding:0;display:grid;counter-reset:etapa}
+.etapas li{counter-increment:etapa;display:grid;grid-template-columns:3rem 1fr;column-gap:1rem;padding-block:1.25rem;border-top:1px solid var(--linha)}
+.etapas li::before{content:counter(etapa);grid-row:span 2;width:2.6rem;height:2.6rem;border-radius:50%;
+  display:grid;place-items:center;border:1.5px solid var(--tinta);font:600 1.1rem var(--fonte-titulo)}
+.etapas p{color:var(--tinta-2)}
+
+/* ============ DEPOIMENTOS ============ */
+.depo{background:var(--tinta);color:#fff}
+.depo .cab p{color:var(--sobre-escuro)}
+.depo .tag{color:var(--ocre)}
+.citas{display:grid;gap:1.25rem}
+.cita{margin:0;border-top:2px solid var(--ocre);padding-top:1.1rem;display:grid;gap:.8rem;justify-items:start;align-content:start}
+.cita blockquote{margin:0;font-size:1.15rem;line-height:1.55}
+.cita figcaption{color:var(--sobre-escuro);font-size:.97rem}
+
+/* ============ PERGUNTAS ============ */
+.faq{max-width:48rem}
+details{border-top:1px solid var(--linha)}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.05rem 0;font:600 1.08rem/1.35 var(--fonte-titulo)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--ocre-texto)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 1.2rem;color:var(--tinta-2);max-width:40rem}
+
+/* ============ CONTATO ============ */
+.contato{background:var(--papel);border-top:1px solid var(--linha)}
+.contato .wrap{display:grid;gap:2.25rem}
+.contato-texto{display:grid;gap:1rem;align-content:start;justify-items:start;min-width:0}
+.contato-texto p{color:var(--tinta-2)}
+form{display:grid;gap:1rem;background:var(--concreto);border:1px solid var(--linha);border-radius:var(--raio);padding:1.4rem;min-width:0}
+label{display:grid;gap:.35rem;font-weight:600}
+input,textarea{width:100%;font:400 1rem/1.5 var(--fonte-texto);color:var(--tinta);background:var(--papel);
+  border:1px solid #74858F;border-radius:var(--raio);padding:.7rem .8rem}
+textarea{resize:vertical;min-height:7rem}
+.btn-enviar{background:var(--tinta);color:#fff}
+.btn-enviar:hover{background:#0A1726}
+.nota{font-size:.9rem;color:var(--tinta-2)}
+#retorno{border-left:0;background:var(--papel);border:1px solid var(--zap);border-radius:var(--raio);padding:.9rem 1rem;display:grid;gap:.7rem;justify-items:start}
+
+/* ============ RODAPÉ + BOTÃO FLUTUANTE ============ */
+footer{background:var(--tinta);color:var(--sobre-escuro);font-size:.95rem}
+footer .wrap{padding-block:2rem 6.5rem;display:grid;gap:.5rem}
+footer b{color:#fff}
+.flutuante{position:fixed;z-index:22;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  width:58px;height:58px;border-radius:50%;background:var(--zap);color:#fff;display:grid;place-items:center;
+  border:2px solid #fff;box-shadow:0 6px 18px rgba(20,38,58,.35)}
+.flutuante svg{width:28px;height:28px}
+
+/* ============ TELAS MAIORES ============ */
+@media (min-width:700px){
+  .servicos{grid-template-columns:1fr 1fr}
+  .galeria,.citas{grid-template-columns:repeat(3,1fr)}
+  .etapas li{grid-template-columns:3rem 15rem 1fr;align-items:center}
+  .etapas li::before{grid-row:auto}
+}
+@media (min-width:940px){
+  nav{display:flex}
+  .hero{padding-block:4.5rem}
+  .hero .wrap{grid-template-columns:1.05fr .95fr;gap:3.5rem}
+  .contato .wrap{grid-template-columns:1fr 1fr;gap:4rem}
+}
+@media (max-width:420px){
+  .acoes .btn{width:100%}
+  .topo .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<!-- Ícone do WhatsApp genérico (balão de conversa), reutilizado nos botões -->
+<meta name="robots" content="noindex, follow"><!-- plantilla de vitrina: sacar esta línea en el sitio del cliente -->
+<style id="pulido-shadown">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+a[href*="wa.me"]:hover,button:hover{transform:translateY(-2px)}
+a[href*="wa.me"]:active,button:active{transform:translateY(0)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header.sh-scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.sh-rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.sh-rev.sh-in{opacity:1;transform:none}
+.sh-sello{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#1F2F2F;color:#F5FFFA;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.sh-sello a{background:#20B2AA;color:#1F2F2F;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700}
+.sh-sello button{background:none;border:0;color:#F5FFFA;opacity:.6;cursor:pointer;font-size:16px;padding:0 6px}
+@media (max-width:640px){.sh-sello span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sh-rev{opacity:1;transform:none;transition:none}a,button{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-conversa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/>
+  </symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+
+
+<!-- === TOPO === -->
+<header>
+  <div class="wrap topo">
+    <a class="marca" href="#conteudo">
+      <!-- logo provisório: fio de prumo. Substituir pelo logo do cliente -->
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="3" fill="#14263A"/><path d="M17 5v13" stroke="#fff" stroke-width="1.6"/><path d="M11 18h12l-6 11z" fill="#E5AC36"/></svg>
+      <span>Prumo<small>Arquitetura e construção</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#servicos">Serviços</a><a href="#obras">Obras</a><a href="#etapas">Etapas</a><a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="btn btn-linha" href="#contato">Pedir orçamento</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- === INÍCIO === -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-texto">
+      <h1>Construtora e arquitetura para casas e reformas em sua cidade</h1>
+      <p class="lead">Cuidamos do projeto e da obra com uma só equipe. Você aprova cada etapa antes de a próxima começar e sabe o que está contratando.</p>
+      <div class="acoes">
+        <!-- NÚMERO DE EXEMPLO: substituir 5500000000000 -->
+        <a class="btn btn-zap wa" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vi%20o%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#ico-conversa"/></svg>Conversar no WhatsApp</a>
+        <a class="btn btn-linha" href="#obras">Ver obras</a>
+      </div>
+      <ul class="provas"><!-- confirmar com o cliente: manter só o que ele realmente faz -->
+        <li>Responsável técnico identificado, com RRT ou ART</li>
+        <li>Orçamento separado por etapa</li>
+        <li>Registro fotográfico do andamento da obra</li>
+      </ul>
+    </div>
+
+    <figure class="prancha">
+      <svg viewBox="0 0 520 360" role="img" aria-label="Desenho de elevação de uma casa com linhas de cota">
+        <rect width="520" height="360" fill="#14263A"/>
+        <g stroke="#27415B" stroke-width="1">
+          <path d="M40 0V360M100 0V360M160 0V360M220 0V360M280 0V360M340 0V360M400 0V360M460 0V360M0 60H520M0 120H520M0 180H520M0 240H520M0 300H520"/>
+        </g>
+        <path d="M30 290H490" stroke="#C9D5E0" stroke-width="2.5"/>
+        <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">
+          <path d="M80 290V150H260V290"/><path d="M68 150H272V136H68z"/>
+          <path d="M260 290V90H440V290"/><path d="M246 90H454V74H246z"/>
+          <rect x="106" y="180" width="86" height="66"/><path d="M149 180V246"/>
+          <rect x="210" y="200" width="32" height="90"/>
+          <rect x="286" y="116" width="128" height="52"/><path d="M329 116V168M371 116V168"/>
+          <rect x="286" y="206" width="128" height="84"/><path d="M318 206V290M350 206V290M382 206V290"/>
+        </g>
+        <rect x="210" y="200" width="32" height="90" fill="#E5AC36" opacity=".9"/>
+        <g stroke="#E5AC36" stroke-width="1.4" fill="none">
+          <path d="M80 318H440M80 308v20M260 308v20M440 308v20M75 323l10-10M255 323l10-10M435 323l10-10"/>
+          <path d="M480 74V290M470 74h20M470 290h20M475 79l10-10M475 295l10-10"/>
+        </g>
+        <g fill="#E5AC36" font-family="Archivo,Arial,sans-serif" font-size="15" text-anchor="middle">
+          <text x="170" y="344">bloco social</text><text x="350" y="344">bloco íntimo</text>
+          <text transform="translate(503 182) rotate(-90)">dois pavimentos</text>
+        </g>
+      </svg>
+      <figcaption class="carimbo">
+        <div>Projeto<b>Residência Alto</b></div>
+        <div>Fase<b>Anteprojeto</b></div>
+        <div>Escala<b>1:50</b></div>
+      </figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- === SERVIÇOS === -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="cab"><h2>Serviços</h2><p>Contrate o ciclo completo ou apenas a parte de que você precisa.</p></div>
+    <ul class="servicos">
+      <li><h3>Projeto arquitetônico</h3><p>Do programa de necessidades ao desenho pronto para aprovar e construir.</p>
+        <p class="entrega"><strong>Você recebe:</strong> estudo preliminar, anteprojeto, projeto legal e executivo.</p></li>
+      <li><h3>Construção residencial e comercial</h3><p>Execução da obra com equipe coordenada e compras planejadas.</p>
+        <p class="entrega"><strong>Você recebe:</strong> cronograma por etapa, relatórios e vistoria de entrega.</p></li>
+      <li><h3>Reformas e ampliações</h3><p>Avaliação do imóvel antes de mexer em estrutura, instalações e acabamentos.</p>
+        <p class="entrega"><strong>Você recebe:</strong> levantamento do existente, projeto e orçamento detalhado.</p></li>
+      <li><h3>Gestão e acompanhamento de obra</h3><p>Para quem já tem projeto e precisa de controle técnico no canteiro.</p>
+        <p class="entrega"><strong>Você recebe:</strong> visitas programadas, controle de qualidade e prestação de contas.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- === OBRAS (todas são exemplos) === -->
+<section id="obras" class="obras">
+  <div class="wrap">
+    <div class="cab"><h2>Obras e projetos</h2><p>Cada obra apresentada com o ponto de partida e a solução adotada.</p></div>
+    <div class="galeria">
+      <figure class="obra">
+        <svg viewBox="0 0 320 200" role="img" aria-label="Ilustração de casa térrea com pátio">
+          <rect width="320" height="200" fill="#C9D8E2"/><rect y="150" width="320" height="50" fill="#8A9A8B"/>
+          <rect x="40" y="88" width="150" height="62" fill="#F4F5F4"/><rect x="30" y="78" width="170" height="10" fill="#14263A"/>
+          <rect x="62" y="104" width="70" height="46" fill="#3D5A73"/><rect x="190" y="112" width="90" height="38" fill="#B7794A"/>
+          <circle cx="285" cy="100" r="24" fill="#4F6B52"/><rect x="282" y="118" width="6" height="34" fill="#5B4636"/>
+        </svg>
+        <figcaption><h3>Casa térrea com pátio</h3>
+          <p>Terreno estreito. A solução organiza os ambientes em torno de um pátio para ganhar luz e ventilação.</p></figcaption>
+      </figure>
+      <figure class="obra">
+        <svg viewBox="0 0 320 200" role="img" aria-label="Ilustração de sala e cozinha integradas">
+          <rect width="320" height="200" fill="#E3E6E4"/><rect y="148" width="320" height="52" fill="#A9825F"/>
+          <rect x="24" y="34" width="104" height="82" fill="#BFD3E0"/><path d="M76 34v82M24 75h104" stroke="#14263A" stroke-width="3"/>
+          <rect x="170" y="52" width="128" height="36" fill="#31485F"/><rect x="170" y="112" width="128" height="52" fill="#14263A"/><rect x="164" y="106" width="140" height="8" fill="#FFFFFF"/>
+          <path d="M142 0v54" stroke="#14263A" stroke-width="2"/><path d="M126 68a16 14 0 0 1 32 0z" fill="#E5AC36"/>
+          <rect x="30" y="134" width="96" height="30" rx="4" fill="#6E7F8D"/>
+        </svg>
+        <figcaption><h3>Reforma de apartamento</h3>
+          <p>Cozinha isolada e pouca luz. A integração com a sala veio depois da avaliação estrutural.</p></figcaption>
+      </figure>
+      <figure class="obra">
+        <svg viewBox="0 0 320 200" role="img" aria-label="Ilustração de prédio comercial de dois pavimentos">
+          <rect width="320" height="200" fill="#D6DEE3"/><rect y="160" width="320" height="40" fill="#7D878E"/>
+          <rect x="46" y="48" width="228" height="112" fill="#14263A"/>
+          <g fill="#9DB9CC"><rect x="60" y="62" width="38" height="34"/><rect x="104" y="62" width="38" height="34"/><rect x="148" y="62" width="38" height="34"/><rect x="192" y="62" width="38" height="34"/><rect x="236" y="62" width="24" height="34"/><rect x="60" y="112" width="82" height="48"/><rect x="178" y="112" width="82" height="48"/></g>
+          <rect x="146" y="112" width="28" height="48" fill="#E5AC36"/><rect x="38" y="102" width="244" height="6" fill="#F4F5F4"/>
+        </svg>
+        <figcaption><h3>Sede comercial de dois pavimentos</h3>
+          <p>Atendimento no térreo e escritórios acima, com fachada pensada para reduzir o calor.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- === ETAPAS === -->
+<section id="etapas">
+  <div class="wrap">
+    <div class="cab"><h2>Da primeira conversa à entrega</h2><p>Cada etapa termina com algo que você pode ver e aprovar.</p></div>
+    <ol class="etapas">
+      <li><h3>Conversa e visita</h3><p>Entendemos o uso do espaço, o terreno ou imóvel e a faixa de investimento prevista.</p></li>
+      <li><h3>Estudo preliminar</h3><p>Primeiras plantas e volumes, para decidir o caminho antes de detalhar.</p></li>
+      <li><h3>Anteprojeto e aprovação</h3><p>Definimos medidas e materiais e preparamos o projeto legal para a prefeitura.</p></li>
+      <li><h3>Executivo e orçamento</h3><p>Desenhos de obra, quantitativos e cronograma, com o escopo por escrito.</p></li>
+      <li><h3>Obra e entrega</h3><p>Acompanhamento no canteiro, vistoria final e orientações de manutenção.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- === DEPOIMENTOS (exemplos: usar só relatos reais e autorizados) === -->
+<section class="depo" aria-labelledby="t-depo">
+  <div class="wrap">
+    <div class="cab"><h2 id="t-depo">O que dizem os clientes</h2><p>Espaço reservado para relatos reais, publicados com autorização.</p></div>
+    <div class="citas">
+      <figure class="cita">
+        <blockquote>“Recebemos o orçamento separado por etapa e conseguimos decidir com calma o que fazer primeiro.”</blockquote>
+        <figcaption>Nome do cliente · construção de casa</figcaption></figure>
+      <figure class="cita">
+        <blockquote>“As fotos e os relatórios nos deixaram acompanhar a reforma mesmo sem ir à obra todos os dias.”</blockquote>
+        <figcaption>Nome do cliente · reforma de apartamento</figcaption></figure>
+      <figure class="cita">
+        <blockquote>“O projeto antecipou problemas de layout que só teríamos percebido com as paredes prontas.”</blockquote>
+        <figcaption>Nome do cliente · espaço comercial</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- === PERGUNTAS FREQUENTES (manter igual ao JSON-LD acima) === -->
+<section id="perguntas">
+  <div class="wrap">
+    <div class="cab"><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details open><summary>Como funciona o orçamento?</summary><p>Começa com uma conversa e uma visita ao local. Depois enviamos uma proposta separada por etapa, com o que entra e o que fica de fora.</p></details>
+      <details><summary>Vocês fazem só o projeto ou também a obra?</summary><p>Os dois. É possível contratar apenas o projeto, apenas a execução de um projeto existente ou o pacote completo.</p></details>
+      <details><summary>Quem assina a responsabilidade técnica?</summary><p>Cada serviço tem um profissional habilitado, com RRT (CAU) ou ART (CREA) emitida conforme o caso.</p></details>
+      <details><summary>Quanto tempo leva uma obra?</summary><p>Depende da área, do estado do imóvel, das aprovações e dos acabamentos. O cronograma é entregue junto com o orçamento detalhado.</p></details>
+      <details><summary>O que preciso ter para a primeira conversa?</summary><p>Fotos do terreno ou do imóvel, plantas se existirem e uma ideia de prazo e investimento. Se não tiver tudo, a conversa ajuda a organizar.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- === CONTATO: formulário de 3 campos === -->
+<section id="contato" class="contato">
+  <div class="wrap">
+    <div class="contato-texto">
+      <h2>Conte o que você quer construir ou reformar</h2>
+      <p>Respondemos com as primeiras perguntas e uma proposta de horário para conversar.</p>
+      <a class="btn btn-zap wa" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20minha%20obra." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#ico-conversa"/></svg>Pedir orçamento pelo WhatsApp</a>
+      
+    </div>
+    <form id="formulario" novalidate>
+      <label for="nome">Nome<input id="nome" name="nome" autocomplete="name" required></label>
+      <label for="telefone">WhatsApp com DDD<input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label for="projeto">Sobre o projeto<textarea id="projeto" name="projeto" required></textarea></label>
+      <button class="btn btn-enviar" type="submit">Preparar mensagem</button>
+      <p class="nota">Usamos seus dados apenas para responder a este pedido. <!-- ligar à Política de Privacidade (LGPD) --></p>
+      <div id="retorno" role="status" hidden>
+        <p id="retorno-texto"></p>
+        <a id="retorno-link" class="btn btn-zap" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#ico-conversa"/></svg>Abrir no WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- === RODAPÉ === -->
+<footer>
+  <div class="wrap">
+    <p><b>Prumo</b> · Arquitetura e construção</p>
+    <p>Atendimento em sua cidade e região · Política de Privacidade (a incluir)</p>
+    <p>Site por <b>ShadOwn Studio</b></p>
+  </div>
+</footer>
+
+<!-- Botão flutuante do WhatsApp (número de exemplo) -->
+<a class="flutuante" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vi%20o%20site%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg aria-hidden="true"><use href="#ico-conversa"/></svg></a>
+
+<script>
+document.documentElement.lang = "pt-BR";
+/* Formulário: nesta demo nada é enviado. Ele monta a mensagem para o WhatsApp.
+   No site real, ligar a um serviço de formulários ou manter este fluxo. */
+var NUMERO = "5500000000000"; /* NÚMERO DE EXEMPLO: substituir */
+document.getElementById("formulario").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var campos = ["nome", "telefone", "projeto"].map(function (id) { return document.getElementById(id); });
+  var vazio = campos.filter(function (c) { return !c.value.trim(); })[0];
+  var caixa = document.getElementById("retorno"),
+      texto = document.getElementById("retorno-texto"),
+      link = document.getElementById("retorno-link");
+  caixa.hidden = false;
+  if (vazio) {
+    texto.textContent = "Preencha o campo “" + vazio.parentNode.firstChild.textContent.trim() + "” para continuar.";
+    link.hidden = true;
+    vazio.focus();
+    return;
+  }
+  var msg = "Olá! Meu nome é " + campos[0].value.trim() + " (" + campos[1].value.trim() + "). " + campos[2].value.trim();
+  link.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(msg);
+  link.hidden = false;
+  texto.textContent = "Mensagem pronta. Nada foi enviado ainda: nesta demonstração o número é de exemplo.";
+});
+</script>
+<!-- ===== CONFIGURACIÓN DE LA PLANTILLA: cambiá solo estos datos ===== -->
+<script>
+window.NEGOCIO = {
+  nombre: "Prumo",
+  whatsapp: "5500000000000"   // número con código de país, sin + ni espacios
+};
+</script>
+<script>
+(function(){
+  var n = window.NEGOCIO;
+  // Todos los botones de WhatsApp usan el número de arriba
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+    if (a.closest('.sh-sello')) return;
+    a.href = a.href.replace(/wa\.me\/\d*/, 'wa.me/' + n.whatsapp);
+  });
+  // Sombra del encabezado al bajar
+  var h = document.querySelector('header');
+  if (h) addEventListener('scroll', function(){ h.classList.toggle('sh-scrolled', scrollY > 8); }, {passive:true});
+  // Aparición suave de las secciones
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('sh-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('main section, main > article, footer').forEach(function(el, i){ if (i === 0) return; el.classList.add('sh-rev'); io.observe(el); });
+  }
+})();
+</script>
+<!-- Sello de vitrina: borrar este bloque al entregar el sitio al cliente -->
+<div class="sh-sello" role="complementary" aria-label="Plantilla de ShadOwn Studio"><span>Plantilla ShadOwn</span><a href="https://wa.me/5491140962435?text=Ol%C3%A1%20ShadOwn%2C%20quero%20o%20modelo%20prumo" rel="noopener">Quero esta</a><button type="button" aria-label="Cerrar" onclick="this.parentNode.remove()">×</button></div>
+</body>
+</html>

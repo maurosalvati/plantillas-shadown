@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Dois Senhores | Dinâmica interativa para grupos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: um painel creme centralizado sobre um céu quente; cartão no alto, caixas DEUS e MUNDO embaixo. Tema único (estética do cartaz). */
+:root{
+  color-scheme: light;
+  --sky1:#8fd0f2; --sky2:#fbe7a6; --sand:#f3d58a;
+  --cream:#fff8e3; --cream-line:#f2c94c;
+  --purple:#6a2a8c; --purple-dark:#4a1a66; --yellow:#ffd84d;
+  --pink:#f9c9dc; --blue:#cfe4ff;
+  --ink:#3a2347; --ink-soft:#6b5a73;
+  --gold1:#ffe27a; --gold2:#e8a91c; --gold3:#b8790a;
+  --stone1:#d9d6d1; --stone2:#a7a29b; --stone3:#77726b;
+  --ok:#2e9c4f; --warn:#d9822b;
+  --display:"Baloo 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0; font-family:var(--body); color:var(--ink); font-size:16px;
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sand) 100%);
+  background-attachment:fixed;
+}
+.wrap{
+  max-width:880px; margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px 32px;
+  display:flex; flex-direction:column; gap:16px;
+}
+/* Cabeçalho em "pílula" roxa */
+.title{
+  align-self:center; text-align:center;
+  background:var(--purple); color:#fff; border:4px solid #fff;
+  border-radius:999px; padding:8px 34px 10px;
+  box-shadow:0 6px 0 var(--purple-dark),0 12px 24px rgba(74,26,102,.25);
+}
+.title small{display:block;font-family:var(--display);font-weight:700;font-size:clamp(16px,3.2vw,22px);letter-spacing:.04em;line-height:1}
+.title strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,44px);color:var(--yellow);line-height:1.05}
+
+.panel{
+  background:var(--cream); border:4px solid var(--cream-line); border-radius:28px;
+  padding:clamp(16px,3vw,28px); box-shadow:0 10px 30px rgba(120,80,0,.18);
+}
+.pill{
+  display:inline-block; font-family:var(--display); font-weight:800; font-size:20px;
+  padding:2px 16px; border-radius:999px; color:var(--purple-dark); line-height:1.4;
+}
+.pill.y{background:var(--yellow)} .pill.p{background:var(--pink)} .pill.b{background:var(--blue)}
+h2,h3{text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--purple);outline-offset:3px}
+
+.btn{
+  font-family:var(--display); font-weight:800; font-size:22px; color:#fff;
+  background:var(--purple); border:none; border-radius:999px; padding:10px 30px 12px;
+  box-shadow:0 5px 0 var(--purple-dark); transition:transform .1s;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--purple-dark)}
+.btn.ghost{background:#fff;color:var(--purple);box-shadow:0 5px 0 #d8c7e3}
+
+/* Intro */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.intro-grid > div{min-width:0;display:flex;flex-direction:column;gap:8px}
+.intro-grid p{margin:0;font-size:17px;line-height:1.5}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--purple);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:1px}
+.verse{
+  text-align:center; font-family:var(--display); font-weight:700; font-size:clamp(20px,3.6vw,26px);
+  color:var(--purple); margin:4px 0 0; line-height:1.25;
+}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--ink-soft);font-weight:700}
+.center{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* Caixas */
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,28px);align-items:end}
+.box{
+  position:relative; border:none; padding:0; background:none; min-width:0;
+  display:flex;flex-direction:column;align-items:center; transition:transform .15s;
+}
+.box:hover{transform:translateY(-3px)}
+.box .lid{width:clamp(54px,12vw,86px);height:auto;margin-bottom:-8px;position:relative;z-index:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.box .face{
+  width:100%; aspect-ratio:1.55/1; max-width:100%; border-radius:16px;
+  display:grid;place-items:center; position:relative;
+  font-family:var(--display);font-weight:800;font-size:clamp(30px,7vw,56px);letter-spacing:.02em;
+}
+.box.deus .face{
+  background:linear-gradient(160deg,var(--gold1),var(--gold2) 70%);
+  border:5px solid var(--gold3); color:var(--purple-dark);
+  box-shadow:inset 0 -10px 0 rgba(150,90,0,.25),0 8px 0 var(--gold3);
+}
+.box.mundo .face{
+  background:linear-gradient(160deg,var(--stone1),var(--stone2) 75%);
+  border:5px solid var(--stone3); color:#2e2b33;
+  box-shadow:inset 0 -10px 0 rgba(60,55,50,.2),0 8px 0 var(--stone3);
+}
+.box .count{
+  position:absolute; top:-12px; right:-8px; min-width:40px; height:40px; padding:0 8px;
+  border-radius:999px; background:#fff; color:var(--purple); border:3px solid currentColor;
+  font-family:var(--display); font-size:22px; display:grid; place-items:center; line-height:1;
+}
+.box.bump{animation:bump .45s ease}
+@keyframes bump{30%{transform:scale(1.08) rotate(-2deg)}60%{transform:scale(.97)}}
+.boxes.locked .box{pointer-events:none}
+.mini .face{font-size:clamp(22px,5vw,34px)}
+
+/* Jogo */
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;color:var(--ink-soft)}
+.stars{font-family:var(--display);font-size:22px;color:var(--gold3)}
+.stage{min-height:250px;display:grid;place-items:center;position:relative}
+.card{
+  background:#fff; border-radius:22px; border:4px solid var(--purple);
+  box-shadow:0 8px 0 var(--purple-dark); width:min(440px,100%);
+  padding:20px 22px 22px; text-align:center; transform:rotate(-1.5deg);
+  transition:transform .55s cubic-bezier(.5,-0.3,.6,1),opacity .55s;
+  animation:pop .4s ease;
+}
+@keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+.card .emo{font-size:64px;line-height:1}
+.card .txt{font-family:var(--display);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.2;margin-top:8px;text-wrap:balance}
+.card .ask{margin-top:10px;color:var(--ink-soft);font-weight:800}
+.feedback{
+  width:min(520px,100%); border-radius:22px; padding:18px 20px 20px; text-align:center;
+  display:flex;flex-direction:column;gap:10px;align-items:center; animation:pop .35s ease;
+  border:4px solid; background:#fff;
+}
+.feedback.ok{border-color:var(--ok)} .feedback.no{border-color:var(--warn)}
+.feedback h3{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(24px,4.6vw,32px);line-height:1.1}
+.feedback.ok h3{color:var(--ok)} .feedback.no h3{color:var(--warn)}
+.feedback p{margin:0;font-size:17px;line-height:1.45}
+.talk{background:var(--pink);border-radius:14px;padding:10px 14px;font-weight:800;color:var(--purple-dark)}
+
+/* Fim */
+.end{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.end h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);color:var(--purple);line-height:1.05}
+.message{background:#fff;border:3px dashed var(--cream-line);border-radius:20px;padding:18px 20px;max-width:560px;width:100%;text-align:left;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.message p{margin:0;font-size:18px;line-height:1.55}
+.message .talk{align-self:stretch}
+.message .prayer{color:var(--purple-dark)}
+.end .big{font-family:var(--display);font-size:clamp(22px,4vw,28px);font-weight:700}
+
+/* Confete */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r));opacity:.9}}
+
+@media (max-width:620px){ .intro-grid{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+<meta name="robots" content="noindex, follow"><!-- plantilla de vitrina: sacar esta línea en el sitio del cliente -->
+<style id="pulido-shadown">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+a[href*="wa.me"]:hover,button:hover{transform:translateY(-2px)}
+a[href*="wa.me"]:active,button:active{transform:translateY(0)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header.sh-scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.sh-rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.sh-rev.sh-in{opacity:1;transform:none}
+.sh-sello{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#1F2F2F;color:#F5FFFA;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.sh-sello a{background:#20B2AA;color:#1F2F2F;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700}
+.sh-sello button{background:none;border:0;color:#F5FFFA;opacity:.6;cursor:pointer;font-size:16px;padding:0 6px}
+@media (max-width:640px){.sh-sello span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sh-rev{opacity:1;transform:none;transition:none}a,button{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="title">
+    <small>DINÂMICA EM GRUPO</small>
+    <strong>“DOIS SENHORES”</strong>
+  </header>
+
+  <!-- INTRO -->
+  <section id="intro" class="panel" style="display:flex;flex-direction:column;gap:18px">
+    <div class="intro-grid">
+      <div>
+        <span class="pill y">Objetivo</span>
+        <p>Entender, de forma prática, que não podemos servir a dois senhores. Nós escolhemos servir somente a Deus!</p>
+      </div>
+      <div>
+        <span class="pill p">Como brincar</span>
+        <ol class="steps">
+          <li>Aparece um cartão com uma situação do dia a dia.</li>
+          <li>A turma decide: isso agrada a Deus ou é coisa do mundo?</li>
+          <li>Toque na caixa <b>DEUS</b> ou <b>MUNDO</b> e conversem rapidinho.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="boxes" aria-hidden="true" style="max-width:460px;margin:0 auto;width:100%">
+      <div class="box deus mini"><svg class="lid" viewBox="0 0 100 70"><use href="#crown"/></svg><div class="face">DEUS</div></div>
+      <div class="box mundo mini"><svg class="lid" viewBox="0 0 100 100"><use href="#globe"/></svg><div class="face">MUNDO</div></div>
+    </div>
+    <p class="verse">“Ninguém pode servir a dois senhores.”<span>Mateus 6:24</span></p>
+    <div class="center"><button class="btn" id="start">Começar!</button></div>
+  </section>
+
+  <!-- JOGO -->
+  <section id="game" class="panel" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="hud"><span id="progress">Cartão 1 de 12</span><span class="stars" id="stars" aria-label="estrelas"></span></div>
+    <div class="stage" id="stage"></div>
+    <div class="boxes" id="boxes">
+      <button class="box deus" data-pick="deus" aria-label="Colocar na caixa DEUS">
+        <svg class="lid" viewBox="0 0 100 70" aria-hidden="true"><use href="#crown"/></svg>
+        <div class="face">DEUS<span class="count" id="cDeus">0</span></div>
+      </button>
+      <button class="box mundo" data-pick="mundo" aria-label="Colocar na caixa MUNDO">
+        <svg class="lid" viewBox="0 0 100 100" aria-hidden="true"><use href="#globe"/></svg>
+        <div class="face">MUNDO<span class="count" id="cMundo">0</span></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- FIM -->
+  <section id="end" class="panel end" hidden>
+    <svg viewBox="0 0 100 70" width="110" aria-hidden="true"><use href="#crown"/></svg>
+    <h2>Eu escolho servir a Deus!</h2>
+    <div class="big" id="endScore"></div>
+    <p class="verse">“Ninguém pode servir a dois senhores.”<span>Mateus 6:24</span></p>
+    <div class="message">
+      <span class="pill y">Para ler e refletir</span>
+      <p>Jesus disse que ninguém pode servir a dois senhores. É como tentar andar para dois lados ao mesmo tempo: não dá!</p>
+      <p>Todos os dias a gente faz escolhas: falar a verdade ou mentir, ajudar ou brigar, ir para perto de Deus ou para longe dEle. Quando escolhemos o que agrada a Deus, mostramos que <b>Ele é o nosso único Senhor</b>.</p>
+      <p>E se a gente errar? Deus nos perdoa e nos ajuda a escolher de novo.</p>
+      <div class="talk">Para pensar: que escolha você vai fazer esta semana para servir a Deus?</div>
+      <p class="prayer"><b>Vamos orar juntos:</b> “Senhor, eu escolho servir só a Ti. Me ajuda a fazer boas escolhas todos os dias. Amém!”</p>
+    </div>
+    <div class="center"><button class="btn" id="again">Jogar de novo</button></div>
+  </section>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#e5a21a"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9c5bf"/><stop offset="1" stop-color="#8d8880"/></linearGradient>
+    <symbol id="crown" viewBox="0 0 100 70">
+      <path d="M8 58 L4 16 L28 36 L50 6 L72 36 L96 16 L92 58 Z" fill="url(#g)" stroke="#a86a06" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="8" y="54" width="84" height="12" rx="4" fill="url(#g)" stroke="#a86a06" stroke-width="4"/>
+      <circle cx="50" cy="38" r="6" fill="#e0457b"/><circle cx="28" cy="44" r="4.5" fill="#3aa0e0"/><circle cx="72" cy="44" r="4.5" fill="#3aa0e0"/>
+      <circle cx="4" cy="14" r="4" fill="#ffe680" stroke="#a86a06" stroke-width="2"/><circle cx="50" cy="6" r="4.5" fill="#ffe680" stroke="#a86a06" stroke-width="2"/><circle cx="96" cy="14" r="4" fill="#ffe680" stroke="#a86a06" stroke-width="2"/>
+    </symbol>
+    <symbol id="globe" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="url(#sea)" stroke="#5c5852" stroke-width="5"/>
+      <ellipse cx="50" cy="50" rx="20" ry="44" fill="none" stroke="#5c5852" stroke-width="4"/>
+      <path d="M8 36 H92 M8 64 H92 M50 6 V94" stroke="#5c5852" stroke-width="4" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+const CARDS = [
+  {e:"🧹", t:"Ajudar em casa sem ninguém pedir", a:"deus", q:"Como você pode ajudar em casa esta semana?"},
+  {e:"🤥", t:"Meu amigo quer que eu minta pra ele", a:"mundo", q:"O que dá pra dizer ao amigo de um jeito gentil?"},
+  {e:"⛪", t:"Ir à igreja com alegria (em vez de ficar só no celular)", a:"deus", q:"O que você mais gosta na igreja ou na célula?"},
+  {e:"🙏", t:"Orar antes de dormir", a:"deus", q:"Pelo que podemos agradecer a Deus hoje?"},
+  {e:"😤", t:"Brigar e xingar meu irmão", a:"mundo", q:"O que fazer quando a raiva chega?"},
+];
+
+const $ = id => document.getElementById(id);
+let deck = [], i = 0, stars = 0, cDeus = 0, cMundo = 0, audio;
+
+function shuffle(a){ a = a.slice(); for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; }
+function show(id){ ["intro","game","end"].forEach(s => $(s).hidden = s !== id); window.scrollTo({top:0}); }
+
+function tone(freqs, type="triangle"){
+  try{
+    audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,n) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + n*0.12;
+      o.type = type; o.frequency.value = f; o.connect(g); g.connect(audio.destination);
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);
+      o.start(t); o.stop(t+0.32);
+    });
+  }catch(e){}
+}
+
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = $("confetti"), colors = ["#ffd84d","#6a2a8c","#f9c9dc","#3aa0e0","#2e9c4f","#e0457b"];
+  for(let k=0;k<40;k++){
+    const p = document.createElement("i");
+    p.style.left = Math.random()*100 + "vw";
+    p.style.background = colors[k % colors.length];
+    p.style.setProperty("--x", (Math.random()*160-80) + "px");
+    p.style.setProperty("--r", (Math.random()*720-360) + "deg");
+    p.style.animationDelay = Math.random()*0.3 + "s";
+    box.appendChild(p);
+    setTimeout(() => p.remove(), 2200);
+  }
+}
+
+function start(){
+  deck = CARDS.slice(); i = 0; stars = 0; cDeus = 0; cMundo = 0;
+  $("cDeus").textContent = 0; $("cMundo").textContent = 0;
+  show("game"); renderCard();
+}
+
+function renderCard(){
+  const c = deck[i];
+  $("progress").textContent = `Cartão ${i+1} de ${deck.length}`;
+  $("stars").textContent = "★ " + stars;
+  $("boxes").classList.remove("locked");
+  $("stage").innerHTML = `<div class="card" id="card"><div class="emo" aria-hidden="true">${c.e}</div><div class="txt">${c.t}</div><div class="ask">Onde esse cartão vai?</div></div>`;
+}
+
+function pick(choice){
+  const c = deck[i], right = choice === c.a;
+  $("boxes").classList.add("locked");
+  const card = $("card"), target = document.querySelector(`.box.${c.a} .face`);
+  const a = card.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const dx = (b.left + b.width/2) - (a.left + a.width/2), dy = (b.top + b.height/2) - (a.top + a.height/2);
+
+  if (right) { stars++; tone([523,659,784,1047]); confetti(); }
+  else { tone([330,262], "sine"); }
+
+  card.style.transform = `translate(${dx}px,${dy}px) scale(.15) rotate(20deg)`;
+  card.style.opacity = "0";
+
+  setTimeout(() => {
+    const box = target.closest(".box");
+    if (c.a === "deus") $("cDeus").textContent = ++cDeus; else $("cMundo").textContent = ++cMundo;
+    box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump");
+    $("stars").textContent = "★ " + stars;
+
+    const title = right
+      ? (c.a === "deus" ? "Isso agrada a Deus!" : "Isso mesmo! Isso é coisa do mundo.")
+      : (c.a === "deus" ? "Opa! Isso agrada a Deus!" : "Hmm, será? Isso não agrada a Deus.");
+    const last = i === deck.length - 1;
+    $("stage").innerHTML = `
+      <div class="feedback ${right ? "ok" : "no"}">
+        <h3>${title}</h3>
+        <p>O cartão “${c.t}” foi para a caixa <b>${c.a === "deus" ? "DEUS" : "MUNDO"}</b>.</p>
+        <div class="talk">Vamos conversar: ${c.q}</div>
+        <button class="btn" id="next">${last ? "Ver resultado" : "Próximo cartão"}</button>
+      </div>`;
+    $("next").focus({preventScroll:true});
+    $("next").onclick = () => { i++; if (i < deck.length) renderCard(); else finish(); };
+  }, 560);
+}
+
+function finish(){
+  $("endScore").textContent = `A turma ganhou ★ ${stars} de ${deck.length} estrelas!`;
+  show("end"); tone([523,659,784,1047,1319]); confetti(); setTimeout(confetti, 500);
+}
+
+$("start").onclick = start;
+$("again").onclick = start;
+document.querySelectorAll("#boxes .box").forEach(b => b.onclick = () => pick(b.dataset.pick));
+document.addEventListener("keydown", e => {
+  if ($("game").hidden || $("boxes").classList.contains("locked")) return;
+  if (e.key === "ArrowLeft") pick("deus");
+  if (e.key === "ArrowRight") pick("mundo");
+});
+</script>
+<!-- ===== CONFIGURACIÓN DE LA PLANTILLA: cambiá solo estos datos ===== -->
+<script>
+window.NEGOCIO = {
+  nombre: "Dois Senhores",
+  whatsapp: "5500000000000"   // número con código de país, sin + ni espacios
+};
+</script>
+<script>
+(function(){
+  var n = window.NEGOCIO;
+  // Todos los botones de WhatsApp usan el número de arriba
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+    if (a.closest('.sh-sello')) return;
+    a.href = a.href.replace(/wa\.me\/\d*/, 'wa.me/' + n.whatsapp);
+  });
+  // Sombra del encabezado al bajar
+  var h = document.querySelector('header');
+  if (h) addEventListener('scroll', function(){ h.classList.toggle('sh-scrolled', scrollY > 8); }, {passive:true});
+  // Aparición suave de las secciones
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('sh-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('main section, main > article, footer').forEach(function(el, i){ if (i === 0) return; el.classList.add('sh-rev'); io.observe(el); });
+  }
+})();
+</script>
+<!-- Sello de vitrina: borrar este bloque al entregar el sitio al cliente -->
+<div class="sh-sello" role="complementary" aria-label="Plantilla de ShadOwn Studio"><span>Plantilla ShadOwn</span><a href="https://wa.me/5491140962435?text=Ol%C3%A1%20ShadOwn%2C%20quero%20o%20modelo%20dois-senhores" rel="noopener">Quero esta</a><button type="button" aria-label="Cerrar" onclick="this.parentNode.remove()">×</button></div>
+</body>
+</html>

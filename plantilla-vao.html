@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Arquitetura e obra para uma casa com mais luz e menos improviso. | Vão</title>
+<!--
+  DEMO ShadOwn Studio · Construtoras e arquitetura · estilo moderno / minimalista · pt-BR
+  EMPRESA FICTÍCIA. Para adaptar a um cliente real:
+    1. Cores e tipografias: bloco :root abaixo (só existe UMA cor de destaque: --destaque).
+    2. Textos: cada seção começa com um comentário "=== SEÇÃO ===".
+    3. WhatsApp: buscar e substituir 5500000000000 (NÚMERO DE EXEMPLO, não existe).
+    4. Nome: buscar "vão" e "Vão". Cidade: buscar "sua cidade".
+    5. Trocar todos os itens marcados "exemplo – substituir pelo do cliente".
+    6. Ao publicar no domínio do cliente: mover title/meta/JSON-LD para o <head>,
+       usar <html lang="pt-BR">, REMOVER o noindex e o aviso de demonstração.
+-->
+<meta name="description" content="Estúdio de arquitetura e obra para casas, apartamentos e pequenos comércios em sua cidade. Escopo e etapas por escrito.">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vão | Arquitetura e obra">
+<meta property="og:description" content="Casas e reformas com mais luz e menos improviso.">
+<meta name="theme-color" content="#FDFDFC">
+
+<!-- JSON-LD básico: completar endereço, telefone e área atendida só com dados reais.
+     As perguntas devem ser iguais às da seção "PERGUNTAS". -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "name": "Estúdio Vão",
+      "description": "Projeto de arquitetura, obra, reforma e interiores.",
+      "knowsAbout": ["Projeto de arquitetura", "Reforma residencial", "Arquitetura de interiores", "Acompanhamento de obra"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Posso contratar só o projeto?","acceptedAnswer":{"@type":"Answer","text":"Pode. Projeto, obra e acompanhamento são contratados juntos ou separados."}},
+        {"@type":"Question","name":"Como é feito o orçamento?","acceptedAnswer":{"@type":"Answer","text":"Depois de uma conversa e de uma visita, enviamos por escrito o que entra, o que fica de fora e em quais etapas."}},
+        {"@type":"Question","name":"Vocês assinam a responsabilidade técnica?","acceptedAnswer":{"@type":"Answer","text":"Sim. Um profissional habilitado emite o RRT (CAU) ou a ART (CREA) conforme o serviço."}},
+        {"@type":"Question","name":"Dá para morar no imóvel durante a reforma?","acceptedAnswer":{"@type":"Answer","text":"Depende do que será mexido. Avaliamos na visita e, quando é possível, planejamos a obra por ambientes."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* Layout: página branca e aberta; títulos enormes à esquerda, imagens de ponta a ponta,
+   uma única faixa de cor no meio. No celular tudo em uma coluna, com barra fixa de WhatsApp. */
+
+/* ============ VARIÁVEIS: ajuste aqui cores e tipografias ============ */
+:root{
+  color-scheme: light;               /* demo de visual único (claro) */
+  --fundo:#FDFDFC;                   /* branco da página */
+  --nevoa:#EFEFEC;                   /* áreas suaves */
+  --tinta:#141412;                   /* texto principal */
+  --cinza:#56564F;                   /* texto secundário */
+  --linha:#DCDCD6;                   /* divisórias */
+  --borda-campo:#7A7A72;             /* linha dos campos (contraste 3:1) */
+  --destaque:#BA360D;                /* ÚNICA cor de destaque: zarcão */
+  --destaque-escuro:#962A08;         /* hover do destaque */
+  --sobre-destaque:#FFFFFF;          /* texto sobre o destaque */
+  --fonte-titulo:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --fonte-texto:"Instrument Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --respiro:clamp(4.5rem,11vw,9.5rem);  /* espaço entre seções */
+  --largura:1200px;
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1.0625rem/1.6 var(--fonte-texto)}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.75rem,9.6vw,7.4rem);line-height:.98;letter-spacing:-.035em;max-width:11.5em}
+h2{font-size:clamp(2.1rem,5.4vw,4rem);line-height:1.02;letter-spacing:-.028em}
+h3{font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.12;letter-spacing:-.018em}
+p{margin:0}
+a{color:inherit}
+svg{max-width:100%}
+:focus-visible{outline:3px solid var(--destaque);outline-offset:3px}
+.wrap{width:100%;max-width:calc(var(--largura) + 48px);margin:0 auto;
+  padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+section{padding-block:var(--respiro)}
+.suave{color:var(--cinza)}
+.pular{position:absolute;left:-999px}
+.pular:focus{left:12px;top:12px;z-index:40;background:var(--fundo);padding:.5rem .75rem}
+/* etiqueta discreta para tudo o que é exemplo */
+.tag{display:inline-block;font-size:.76rem;line-height:1.3;color:var(--cinza);
+  border:1px dashed var(--borda-campo);border-radius:99px;padding:.18rem .65rem}
+
+/* ============ BOTÕES E LINKS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;
+  padding:.75rem 1.6rem;border:0;border-radius:99px;background:var(--destaque);color:var(--sobre-destaque);
+  font:600 1.0625rem/1.2 var(--fonte-texto);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--destaque-escuro)}
+.btn svg{width:20px;height:20px;flex:none}
+.link{display:inline-block;padding-block:.6rem;font-weight:600;text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:.35em}
+.link:hover{color:var(--destaque)}
+
+/* ============ AVISO DE DEMONSTRAÇÃO + TOPO ============ */
+.aviso{background:var(--nevoa);font-size:.82rem;color:var(--cinza);text-align:center}
+.aviso .wrap{padding-block:.45rem}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.5rem}
+.marca{font:700 1.45rem/1 var(--fonte-titulo);letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
+.marca i{font-style:normal;color:var(--destaque)}
+nav{display:none;gap:2.25rem}
+nav a{text-decoration:none;padding-block:.5rem}
+nav a:hover{color:var(--destaque)}
+.topo .btn{min-height:44px;padding:.55rem 1.15rem;font-size:.98rem}
+
+/* ============ INÍCIO ============ */
+.inicio{padding-block:clamp(2.5rem,7vw,6rem) clamp(2.5rem,5vw,4.5rem)}
+.inicio-base{display:grid;gap:1.75rem;margin-top:clamp(2rem,4vw,3.25rem);align-items:end}
+.lead{font-size:clamp(1.15rem,1.7vw,1.35rem);line-height:1.55;color:var(--cinza);max-width:33rem}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
+/* imagem de ponta a ponta: parede, vão e luz (SVG próprio) */
+.panorama{margin:0}
+.panorama svg{display:block;width:100%;max-width:none;height:clamp(230px,48vw,620px)}
+.panorama figcaption{font-size:.82rem;color:var(--cinza);padding-block:.7rem 0}
+
+/* ============ SERVIÇOS ============ */
+.dividido{display:grid;gap:2.5rem}
+.cab{display:grid;gap:1rem;align-content:start;justify-items:start;min-width:0}
+.cab p{color:var(--cinza);max-width:26rem}
+.servicos{list-style:none;margin:0;padding:0;min-width:0}
+.servicos li{display:grid;gap:.5rem;padding-block:1.9rem;border-top:1px solid var(--linha)}
+.servicos li:last-child{border-bottom:1px solid var(--linha)}
+.servicos h3{font-size:clamp(1.75rem,3.8vw,2.75rem)}
+.servicos p{color:var(--cinza);max-width:34rem}
+
+/* ============ PROJETOS ============ */
+.projetos{padding-top:0}
+.projetos .cab{margin-bottom:clamp(2.5rem,5vw,4rem)}
+.obras{display:grid;gap:clamp(3.5rem,7vw,6rem)}
+.obra{margin:0;display:grid;gap:1.1rem;align-content:start;min-width:0}
+.obra svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.obra figcaption{display:grid;gap:.6rem;justify-items:start}
+.obra p{color:var(--cinza);max-width:32rem}
+.obra .tipo{font-size:.95rem;color:var(--tinta);font-weight:600}
+
+/* ============ COMO TRABALHAMOS (faixa de destaque) ============ */
+.metodo{background:var(--destaque);color:var(--sobre-destaque)}
+.metodo h2{font-size:1.0625rem;font-family:var(--fonte-texto);font-weight:600;letter-spacing:0;margin-bottom:2.5rem}
+.frases{list-style:none;margin:0;padding:0;display:grid;gap:clamp(2.75rem,5vw,4rem)}
+.frases li{display:grid;gap:.9rem}
+.frases strong{font:500 clamp(2.1rem,6vw,4.6rem)/1.02 var(--fonte-titulo);letter-spacing:-.03em;text-wrap:balance}
+.frases span{max-width:32rem;font-size:1.125rem}
+
+/* ============ DEPOIMENTOS ============ */
+.relatos h2{margin-bottom:clamp(2.5rem,5vw,4rem)}
+.citas{display:grid;gap:3.5rem}
+.cita{margin:0;display:grid;gap:1.25rem;justify-items:start;align-content:start;min-width:0}
+.cita blockquote{margin:0;font:500 clamp(1.55rem,2.9vw,2.25rem)/1.22 var(--fonte-titulo);letter-spacing:-.018em;text-indent:-.4em;padding-left:.4em}
+.cita figcaption{color:var(--cinza)}
+
+/* ============ PERGUNTAS ============ */
+.perguntas{background:var(--nevoa)}
+.faq{display:grid;gap:2.5rem 3rem;margin:0;min-width:0}
+.faq div{display:grid;gap:.6rem;align-content:start}
+.faq h3{font-size:1.35rem;letter-spacing:-.01em}
+.faq p{color:var(--cinza)}
+
+/* ============ CONTATO ============ */
+.contato h2{font-size:clamp(2.6rem,8vw,6rem);line-height:.99;max-width:10em}
+.contato-grade{display:grid;gap:3.5rem;margin-top:clamp(2.5rem,5vw,4rem)}
+.direto{display:grid;gap:1.1rem;justify-items:start;align-content:start;min-width:0}
+.direto p{color:var(--cinza);max-width:26rem}
+.numero{user-select:all;font-weight:600;color:var(--tinta)}
+form{display:grid;gap:1.75rem;justify-items:start;min-width:0}
+label{display:grid;gap:.2rem;width:100%;font-weight:600}
+input,textarea{width:100%;font:400 1.125rem/1.5 var(--fonte-texto);color:var(--tinta);background:transparent;
+  border:0;border-bottom:1.5px solid var(--borda-campo);border-radius:0;padding:.65rem 0}
+input:focus,textarea:focus{border-bottom-color:var(--destaque)}
+textarea{resize:vertical;min-height:6rem}
+.nota{font-size:.88rem;color:var(--cinza)}
+#retorno{display:grid;gap:.8rem;justify-items:start;width:100%;background:var(--nevoa);padding:1.1rem 1.25rem}
+
+/* ============ RODAPÉ ============ */
+footer{border-top:1px solid var(--linha);overflow:hidden}
+footer .wrap{padding-block:3rem 7.5rem;display:grid;gap:1rem}
+.assinatura{font:700 clamp(2.85rem,14.4vw,11rem)/.9 var(--fonte-titulo);letter-spacing:-.055em;white-space:nowrap}
+.assinatura i{font-style:normal;color:var(--destaque)}
+footer p{color:var(--cinza);font-size:.95rem}
+footer b{color:var(--tinta);font-weight:600}
+
+/* ============ WHATSAPP FIXO: barra no celular, pílula no desktop ============ */
+.fixo{position:fixed;z-index:30;left:0;right:0;bottom:0;background:var(--fundo);border-top:1px solid var(--linha);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.fixo .btn{width:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:35;background:var(--fundo)}
+
+/* ============ TELAS MAIORES ============ */
+@media (max-width:699px){
+  .topo .btn{display:none}                 /* no celular a barra fixa cumpre essa função */
+}
+@media (min-width:700px){
+  .inicio-base{grid-template-columns:1fr auto;gap:3rem}
+  .obras{grid-template-columns:repeat(12,1fr);column-gap:2rem}
+  .obra-1{grid-column:1 / -1;grid-template-columns:2fr 1fr;column-gap:2rem;align-items:end}
+  .obra-2{grid-column:1 / span 6}
+  .obra-3{grid-column:8 / -1;margin-top:7rem}
+  .citas{grid-template-columns:1fr 1fr;gap:5rem}
+  .faq{grid-template-columns:1fr 1fr}
+  .contato-grade{grid-template-columns:5fr 6fr;gap:5rem}
+  footer .wrap{padding-bottom:6.5rem}
+  .fixo{left:auto;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));
+    background:transparent;border:0;padding:0}
+  .fixo .btn{width:auto;box-shadow:0 8px 24px rgba(20,20,18,.22);outline:2px solid var(--fundo)}
+  .fixo .btn:focus-visible{outline:3px solid var(--tinta)}
+}
+@media (min-width:960px){
+  nav{display:flex}
+  .dividido{grid-template-columns:4fr 8fr;gap:4rem}
+  .frases li{grid-template-columns:8fr 4fr;column-gap:4rem;align-items:end}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<!-- Ícone genérico de conversa, reutilizado nos botões de WhatsApp -->
+<meta name="robots" content="noindex, follow"><!-- plantilla de vitrina: sacar esta línea en el sitio del cliente -->
+<style id="pulido-shadown">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+a[href*="wa.me"]:hover,button:hover{transform:translateY(-2px)}
+a[href*="wa.me"]:active,button:active{transform:translateY(0)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header.sh-scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.sh-rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.sh-rev.sh-in{opacity:1;transform:none}
+.sh-sello{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#1F2F2F;color:#F5FFFA;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.sh-sello a{background:#20B2AA;color:#1F2F2F;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700}
+.sh-sello button{background:none;border:0;color:#F5FFFA;opacity:.6;cursor:pointer;font-size:16px;padding:0 6px}
+@media (max-width:640px){.sh-sello span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sh-rev{opacity:1;transform:none;transition:none}a,button{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-conversa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/>
+  </symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- === AVISO DE DEMONSTRAÇÃO (remover no site real) === -->
+
+
+<!-- === TOPO === -->
+<header class="wrap topo">
+  <a class="marca" href="#conteudo" aria-label="Vão, início">vão<i>.</i></a>
+  <nav aria-label="Principal">
+    <a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a>
+  </nav>
+  <!-- NÚMERO DE EXEMPLO: substituir 5500000000000 -->
+  <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vi%20o%20site%20e%20quero%20conversar%20sobre%20meu%20espa%C3%A7o." target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#ico-conversa"/></svg>WhatsApp</a>
+</header>
+
+<main id="conteudo">
+
+<!-- === INÍCIO === -->
+<div class="wrap inicio">
+  <h1>Arquitetura e obra para uma casa com mais luz e menos improviso.</h1>
+  <div class="inicio-base">
+    <p class="lead">Estúdio que projeta e constrói em sua cidade. Antes de a obra começar, você sabe o que será feito, em que ordem e o que ficou de fora.</p>
+    <div class="acoes">
+      <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#ico-conversa"/></svg>Conversar no WhatsApp</a>
+      <a class="link" href="#projetos">Ver projetos</a>
+    </div>
+  </div>
+</div>
+
+<!-- Imagem de abertura: substituir por uma foto real do cliente -->
+<figure class="panorama">
+  <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de uma sala clara com um grande vão aberto e a luz entrando pelo piso">
+    <defs>
+      <linearGradient id="g-parede" x1="0" x2="1"><stop offset="0" stop-color="#BFBEB6"/><stop offset=".55" stop-color="#E4E3DD"/><stop offset="1" stop-color="#CFCEC6"/></linearGradient>
+      <linearGradient id="g-piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D8B82"/><stop offset="1" stop-color="#B4B2A8"/></linearGradient>
+      <linearGradient id="g-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F6F5"/><stop offset="1" stop-color="#FFFDF6"/></linearGradient>
+      <linearGradient id="g-luz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBEF" stop-opacity=".95"/><stop offset="1" stop-color="#FFFBEF" stop-opacity=".15"/></linearGradient>
+    </defs>
+    <rect width="1440" height="470" fill="url(#g-parede)"/>
+    <rect y="470" width="1440" height="150" fill="url(#g-piso)"/>
+    <!-- vão aberto -->
+    <rect x="610" y="70" width="400" height="400" fill="url(#g-ceu)"/>
+    <path d="M610 400c60-26 96-4 150-20s90-34 150-12 70 12 100 8v94H610z" fill="#C6CBBF"/>
+    <rect x="610" y="70" width="26" height="400" fill="#A9A79E"/>
+    <rect x="636" y="70" width="374" height="14" fill="#B8B6AD"/>
+    <path d="M810 84v386" stroke="#77766E" stroke-width="5"/>
+    <!-- luz no piso -->
+    <path d="M636 470H1010L1190 620H560z" fill="url(#g-luz)"/>
+    <path d="M810 470 878 620" stroke="#A3A197" stroke-width="7" opacity=".55"/>
+    <!-- porta pivotante na cor de destaque -->
+    <rect x="1096" y="132" width="116" height="338" fill="#BA360D"/>
+    <rect x="1112" y="292" width="6" height="52" rx="3" fill="#F3F1EA"/>
+    <path d="M1096 470h116l54 40h-130z" fill="#141412" opacity=".14"/>
+    <!-- banco baixo -->
+    <g fill="#34342F"><rect x="250" y="424" width="240" height="16" rx="2"/><rect x="270" y="440" width="9" height="62"/><rect x="461" y="440" width="9" height="62"/></g>
+    <path d="M262 502h232l36 14H300z" fill="#141412" opacity=".14"/>
+  </svg>
+  <figcaption class="wrap">Imagem ilustrativa </figcaption>
+</figure>
+
+<!-- === SERVIÇOS (confirmar com o cliente: manter só o que ele faz) === -->
+<section id="servicos">
+  <div class="wrap dividido">
+    <div class="cab"><h2>O que fazemos</h2><p>Você pode contratar o caminho inteiro ou só a parte que falta.</p></div>
+    <ul class="servicos">
+      <li><h3>Projeto de arquitetura</h3><p>Plantas, volumes e desenhos de obra para construir ou ampliar, incluindo o material para aprovação na prefeitura.</p></li>
+      <li><h3>Obra e reforma</h3><p>Execução com cronograma por etapa, compras planejadas e uma pessoa responsável para falar com você.</p></li>
+      <li><h3>Interiores</h3><p>Layout, marcenaria, iluminação e materiais escolhidos junto com a arquitetura, para nada brigar depois.</p></li>
+      <li><h3>Acompanhamento de obra</h3><p>Para quem já tem projeto: visitas combinadas, conferência técnica e registro do andamento.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- === PROJETOS (todos são exemplos) === -->
+<section id="projetos" class="projetos">
+  <div class="wrap">
+    <div class="cab"><h2>Projetos</h2><p>Cada um começa por um problema real de quem usa o espaço.</p></div>
+    <div class="obras">
+
+      <figure class="obra obra-1">
+        <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de uma casa térrea branca ao redor de um pátio com uma árvore">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBD3D3"/><stop offset="1" stop-color="#EDEEE9"/></linearGradient></defs>
+          <rect width="800" height="600" fill="url(#g1)"/>
+          <rect y="430" width="800" height="170" fill="#A8A79C"/>
+          <path d="M60 230h250v200H60z" fill="#F7F6F1"/><path d="M490 190h250v240H490z" fill="#E1E0D8"/>
+          <path d="M310 300h180v130H310z" fill="#5B5D55"/><path d="M370 300v130M430 300v130" stroke="#C9CBC1" stroke-width="3"/>
+          <rect x="100" y="285" width="150" height="145" fill="#3D3F39"/><rect x="560" y="250" width="110" height="80" fill="#3D3F39"/>
+          <path d="M60 230h250l40 18H100z" fill="#141412" opacity=".08"/>
+          <circle cx="425" cy="205" r="82" fill="#6C7562"/><path d="M425 240v200" stroke="#4A4339" stroke-width="9"/>
+          <path d="M250 430h330l110 170H140z" fill="#C4C2B6"/>
+        </svg>
+        <figcaption>
+          
+          <h3>Casa de um pátio só</h3>
+          <p class="tipo">Casa nova · projeto e obra</p>
+          <p>Terreno cercado de vizinhos. Os ambientes se abrem para um pátio central, que traz luz sem perder privacidade.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="obra obra-2">
+        <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de um apartamento integrado com uma estante longa e uma janela ampla">
+          <defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#F6F4ED"/><stop offset="1" stop-color="#BDBBB1"/></linearGradient></defs>
+          <rect width="800" height="600" fill="url(#g2)"/>
+          <path d="M0 450h800v150H0z" fill="#9C8E7C"/>
+          <rect x="60" y="90" width="270" height="360" fill="#FDFCF7"/><path d="M195 90v360M60 270h270" stroke="#8B8A81" stroke-width="5"/>
+          <path d="M60 450h270l190 150H130z" fill="#FFF9EA" opacity=".55"/>
+          <g fill="#4B4C45"><rect x="430" y="130" width="330" height="9"/><rect x="430" y="215" width="330" height="9"/><rect x="430" y="300" width="330" height="9"/><rect x="430" y="130" width="9" height="320"/><rect x="595" y="130" width="9" height="320"/><rect x="751" y="130" width="9" height="320"/></g>
+          <g fill="#77776D"><rect x="460" y="164" width="18" height="51"/><rect x="484" y="150" width="14" height="65"/><rect x="640" y="259" width="76" height="41"/><rect x="439" y="372" width="156" height="78"/></g>
+          <rect x="200" y="410" width="220" height="20" fill="#2F302B"/><path d="M220 430v90M400 430v90" stroke="#2F302B" stroke-width="10"/>
+        </svg>
+        <figcaption>
+          
+          <h3>Apartamento sem corredor</h3>
+          <p class="tipo">Reforma · interiores</p>
+          <p>Muita circulação e pouca sala. Uma estante passou a dividir os ambientes e guardar o que antes ficava espalhado.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="obra obra-3">
+        <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração da fachada de um café de esquina com um grande arco envidraçado">
+          <rect width="800" height="600" fill="#D7DCDA"/>
+          <rect y="480" width="800" height="120" fill="#83847C"/>
+          <rect x="110" y="110" width="580" height="370" fill="#ECEAE2"/>
+          <rect x="110" y="110" width="580" height="26" fill="#C9C7BD"/>
+          <path d="M200 480V310a120 120 0 0 1 240 0v170z" fill="#33352F"/><path d="M320 190v290M200 330h240" stroke="#B9BCB2" stroke-width="5"/>
+          <rect x="500" y="270" width="110" height="210" fill="#55574F"/><circle cx="520" cy="382" r="6" fill="#ECEAE2"/>
+          <rect x="478" y="238" width="156" height="14" fill="#141412"/>
+          <path d="M200 480h240l-70 70H110z" fill="#F7F2E0" opacity=".45"/>
+        </svg>
+        <figcaption>
+          
+          <h3>Café de esquina</h3>
+          <p class="tipo">Espaço comercial · projeto e acompanhamento</p>
+          <p>Uma frente fechada escondia o negócio. O vão em arco aproximou a calçada do balcão.</p>
+        </figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- === COMO TRABALHAMOS (confirmar com o cliente) === -->
+<section class="metodo" aria-labelledby="t-metodo">
+  <div class="wrap">
+    <h2 id="t-metodo">Como trabalhamos</h2>
+    <ol class="frases">
+      <li><strong>Ouvimos antes de desenhar.</strong><span>Visita ao local e uma conversa sobre rotina, prioridades e quanto você pretende investir.</span></li>
+      <li><strong>Escrevemos antes de construir.</strong><span>Escopo, etapas e cronograma no papel, para você aprovar com calma.</span></li>
+      <li><strong>Mostramos antes de seguir.</strong><span>Registro do andamento e conferência com você ao fim de cada etapa.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- === PROVA SOCIAL (exemplos: publicar só relatos reais e autorizados) === -->
+<section class="relatos" aria-labelledby="t-relatos">
+  <div class="wrap">
+    <h2 id="t-relatos">Quem já passou pela obra</h2>
+    <div class="citas">
+      <figure class="cita">
+        
+        <blockquote>“Entendemos o que estava sendo contratado antes de quebrar a primeira parede.”</blockquote>
+        <figcaption>Nome do cliente, reforma de apartamento</figcaption>
+      </figure>
+      <figure class="cita">
+        
+        <blockquote>“A casa ficou clara o dia inteiro. Foi o primeiro pedido que fizemos e o desenho partiu dele.”</blockquote>
+        <figcaption>Nome do cliente, construção de casa</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- === PERGUNTAS (manter igual ao JSON-LD do topo) === -->
+<section id="perguntas" class="perguntas">
+  <div class="wrap dividido">
+    <div class="cab"><h2>Antes de chamar</h2></div>
+    <div class="faq">
+      <div><h3>Posso contratar só o projeto?</h3><p>Pode. Projeto, obra e acompanhamento são contratados juntos ou separados.</p></div>
+      <div><h3>Como é feito o orçamento?</h3><p>Depois de uma conversa e de uma visita, enviamos por escrito o que entra, o que fica de fora e em quais etapas.</p></div>
+      <div><h3>Vocês assinam a responsabilidade técnica?</h3><p>Sim. Um profissional habilitado emite o RRT (CAU) ou a ART (CREA) conforme o serviço.</p></div>
+      <div><h3>Dá para morar no imóvel durante a reforma?</h3><p>Depende do que será mexido. Avaliamos na visita e, quando é possível, planejamos a obra por ambientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- === CONTATO: WhatsApp + formulário de 3 campos === -->
+<section id="contato" class="contato">
+  <div class="wrap">
+    <h2>Que espaço você quer mudar?</h2>
+    <div class="contato-grade">
+      <div class="direto">
+        <p>Uma mensagem curta já basta. Se tiver fotos ou uma planta, mande junto na conversa.</p>
+        <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento.%20Posso%20enviar%20fotos%20do%20espa%C3%A7o." target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#ico-conversa"/></svg>Chamar no WhatsApp</a>
+        <p><span class="numero">+55 00 00000-0000</span><br></p>
+      </div>
+      <form id="formulario" novalidate>
+        <label for="nome">Nome<input id="nome" name="nome" autocomplete="name" required></label>
+        <label for="retornar">WhatsApp ou e-mail<input id="retornar" name="retornar" required></label>
+        <label for="mensagem">O que você quer fazer?<textarea id="mensagem" name="mensagem" rows="3" required></textarea></label>
+        <button class="btn" id="enviar" type="submit">Preparar mensagem</button>
+        <div id="retorno" role="status" hidden>
+          <p id="retorno-texto"></p>
+          <a id="retorno-link" class="btn" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#ico-conversa"/></svg>Abrir no WhatsApp</a>
+        </div>
+        <p class="nota">Seus dados servem apenas para responder a este pedido. Política de Privacidade a incluir.</p><!-- LGPD: ligar à política real -->
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- === RODAPÉ === -->
+<footer>
+  <div class="wrap">
+    <div class="assinatura" aria-hidden="true">vão<i>.</i></div>
+    <p>Arquitetura e obra em sua cidade e região.</p>
+    <p>Site por <b>ShadOwn Studio</b></p>
+  </div>
+</footer>
+
+<!-- WhatsApp sempre visível (número de exemplo) -->
+<div class="fixo">
+  <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vi%20o%20site%20e%20quero%20conversar." target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#ico-conversa"/></svg>Falar no WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.lang = "pt-BR";
+/* Formulário: nesta demo nada é enviado. Ele monta a mensagem para o WhatsApp.
+   No site real, ligar a um serviço de formulários ou manter este fluxo. */
+var NUMERO = "5500000000000"; /* NÚMERO DE EXEMPLO: substituir */
+function prepararMensagem(e) {
+  e.preventDefault();
+  var campos = ["nome", "retornar", "mensagem"].map(function (id) { return document.getElementById(id); });
+  var vazio = campos.filter(function (c) { return !c.value.trim(); })[0];
+  var caixa = document.getElementById("retorno"),
+      texto = document.getElementById("retorno-texto"),
+      link = document.getElementById("retorno-link");
+  caixa.hidden = false;
+  if (vazio) {
+    texto.textContent = "Preencha o campo “" + vazio.parentNode.firstChild.textContent.trim() + "” para continuar.";
+    link.hidden = true;
+    vazio.focus();
+    return;
+  }
+  var msg = "Olá! Meu nome é " + campos[0].value.trim() + " (contato: " + campos[1].value.trim() + "). " + campos[2].value.trim();
+  link.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(msg);
+  link.hidden = false;
+  texto.textContent = "Mensagem pronta. Nada foi enviado ainda, e nesta demonstração o número é de exemplo.";
+}
+document.getElementById("formulario").addEventListener("submit", prepararMensagem);
+document.getElementById("enviar").addEventListener("click", prepararMensagem);
+</script>
+<!-- ===== CONFIGURACIÓN DE LA PLANTILLA: cambiá solo estos datos ===== -->
+<script>
+window.NEGOCIO = {
+  nombre: "Vão",
+  whatsapp: "5500000000000"   // número con código de país, sin + ni espacios
+};
+</script>
+<script>
+(function(){
+  var n = window.NEGOCIO;
+  // Todos los botones de WhatsApp usan el número de arriba
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+    if (a.closest('.sh-sello')) return;
+    a.href = a.href.replace(/wa\.me\/\d*/, 'wa.me/' + n.whatsapp);
+  });
+  // Sombra del encabezado al bajar
+  var h = document.querySelector('header');
+  if (h) addEventListener('scroll', function(){ h.classList.toggle('sh-scrolled', scrollY > 8); }, {passive:true});
+  // Aparición suave de las secciones
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('sh-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('main section, main > article, footer').forEach(function(el, i){ if (i === 0) return; el.classList.add('sh-rev'); io.observe(el); });
+  }
+})();
+</script>
+<!-- Sello de vitrina: borrar este bloque al entregar el sitio al cliente -->
+<div class="sh-sello" role="complementary" aria-label="Plantilla de ShadOwn Studio"><span>Plantilla ShadOwn</span><a href="https://wa.me/5491140962435?text=Ol%C3%A1%20ShadOwn%2C%20quero%20o%20modelo%20vao" rel="noopener">Quero esta</a><button type="button" aria-label="Cerrar" onclick="this.parentNode.remove()">×</button></div>
+</body>
+</html>

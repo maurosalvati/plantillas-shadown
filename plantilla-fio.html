@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Cabelo que funciona na sua rotina. | Estúdio Fio</title>
+<meta name="description" content="salão de beleza: corte, cor, tratamento, unhas e sobrancelhas com agendamento pelo WhatsApp.">
+<meta property="og:title" content="Estúdio Fio">
+<meta property="og:description" content="Cabelo que combina com a sua rotina.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Estúdio Fio", "description": "corte, cor, tratamento, unhas e sobrancelhas."}</script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== AJUSTES RÁPIDOS: cores e tipografias ===== */
+/* Layout: tipografia gigante, colunas separadas por linhas finas, um único acento */
+:root{--bg:#fbfbfd;--ink:#141318;--muted:#57545f;--line:#dddbe3;--soft:#efeef3;--accent:#4a2fd1;--on-accent:#fff;
+--f-title:"Syne","Avenir Next",system-ui,sans-serif;--f-text:"Manrope",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111015;--ink:#f3f2f7;--muted:#b9b6c4;--line:#33313c;--soft:#1c1b22;--accent:#b3a4ff;--on-accent:#151030;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111015;--ink:#f3f2f7;--muted:#b9b6c4;--line:#33313c;--soft:#1c1b22;--accent:#b3a4ff;--on-accent:#151030;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--f-text)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.w{max-width:72rem;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-title);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(2.5rem,9.5vw,7rem);max-width:11ch}h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(2rem,5vw,3.6rem)}h3{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:500}p{margin:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+.top .w{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.8rem}
+.logo{font:700 1.15rem var(--f-title);color:var(--ink);text-decoration:none}
+nav{display:none;gap:2rem}nav a{color:var(--muted);text-decoration:none}@media(min-width:820px){nav{display:flex}}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:99px;padding:.85rem 1.5rem;font:600 1rem var(--f-text);text-decoration:none;cursor:pointer}
+.link{color:var(--ink);font-weight:600;text-underline-offset:.3em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{padding-block:clamp(4.5rem,11vw,9rem);border-top:1px solid var(--line)}
+.hero{border:0;padding-block:clamp(4rem,12vw,9rem)}.hero .w{display:grid;gap:2.5rem}
+.intro{display:grid;gap:1.6rem;max-width:30rem;color:var(--muted);font-size:1.15rem}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem}
+@media(min-width:900px){.intro{justify-self:end}}
+.ex{display:inline-block;justify-self:start;font-size:.75rem;line-height:1.5;color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:0 .4rem}
+.head{display:grid;gap:1rem;margin-bottom:3.5rem;max-width:36rem}.head p{color:var(--muted)}
+.list{list-style:none;margin:0;padding:0}.list li{display:grid;gap:.6rem;padding-block:2rem;border-top:1px solid var(--line)}.list p{color:var(--muted);max-width:28rem}
+@media(min-width:760px){.list li{grid-template-columns:1fr 1fr;align-items:center;gap:2rem}}
+.three{display:grid;gap:3rem}@media(min-width:760px){.three{grid-template-columns:repeat(3,1fr);gap:2rem}.port figure:nth-child(2){margin-top:4rem}}
+figure{margin:0;display:grid;gap:1rem;align-content:start}figure svg{width:100%;height:auto;aspect-ratio:4/5;max-width:100%}figcaption{display:grid;gap:.2rem}figcaption span{color:var(--muted)}
+blockquote{margin:0;display:grid;gap:1rem;align-content:start;border-top:3px solid var(--accent);padding-top:1.5rem}blockquote p{font:500 1.45rem/1.35 var(--f-title)}blockquote footer{color:var(--muted)}
+.faq .w,.contact .w{display:grid;gap:2rem}@media(min-width:860px){.faq .w,.contact .w{grid-template-columns:1fr 1.2fr;gap:4rem}}
+.faq .head,.contact .head{margin:0;align-content:start}
+details{border-bottom:1px solid var(--line);padding-block:1.3rem}summary{cursor:pointer;font-weight:600}details p{color:var(--muted);padding-top:.7rem}
+.contact{background:var(--soft)}
+form{display:grid;gap:1.8rem;min-width:0}label{display:grid;gap:.3rem;font-weight:600}
+input{font:inherit;width:100%;padding:.7rem 0;border:0;border-bottom:2px solid var(--muted);background:transparent;color:var(--ink);border-radius:0}
+form .btn{justify-self:start}
+.end{padding-block:3rem 7rem;color:var(--muted);font-size:.9rem}
+.float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;box-shadow:0 6px 20px rgb(0 0 0/.25)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<!-- TOPO -->
+<meta name="robots" content="noindex, follow"><!-- plantilla de vitrina: sacar esta línea en el sitio del cliente -->
+<style id="pulido-shadown">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+a[href*="wa.me"]:hover,button:hover{transform:translateY(-2px)}
+a[href*="wa.me"]:active,button:active{transform:translateY(0)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header.sh-scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.sh-rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.sh-rev.sh-in{opacity:1;transform:none}
+.sh-sello{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#1F2F2F;color:#F5FFFA;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.sh-sello a{background:#20B2AA;color:#1F2F2F;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700}
+.sh-sello button{background:none;border:0;color:#F5FFFA;opacity:.6;cursor:pointer;font-size:16px;padding:0 6px}
+@media (max-width:640px){.sh-sello span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sh-rev{opacity:1;transform:none;transition:none}a,button{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><a class="logo" href="#inicio">fio</a><nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#duvidas">Dúvidas</a></nav><a class="link" href="#contato">Contato</a></div></header>
+<main id="inicio">
+<!-- INÍCIO: proposta de valor -->
+<section class="hero"><div class="w"><h1>Cabelo que funciona na <em>sua rotina.</em></h1>
+<div class="intro"><p>No Estúdio Fio, a conversa vem antes da tesoura e da cor. Você entende o que será feito, quanto cuidado pede e o valor estimado.</p><div class="acts"><a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a><a class="link" href="#servicos">Ver serviços</a></div></div></div></section>
+<!-- SERVIÇOS -->
+<section id="servicos"><div class="w"><div class="head"><h2>O que fazemos</h2></div><ul class="list">
+<li><h3>Corte</h3><p>Pensado para o seu fio e para o tempo que você tem de manhã.</p></li>
+<li><h3>Cor</h3><p>Mechas, tonalização e coloração, sempre com avaliação antes.</p></li>
+<li><h3>Tratamento</h3><p>Hidratação e reconstrução indicadas pelo estado do fio.</p></li>
+<li><h3>Unhas</h3><p>Manicure, pedicure e gel com material higienizado.</p></li>
+<li><h3>Olhar</h3><p>Design de sobrancelhas que respeita o seu desenho.</p></li></ul></div></section>
+<!-- PORTFÓLIO: trocar as ilustrações por fotos reais -->
+<section id="portfolio"><div class="w"><div class="head"><h2>Portfólio</h2><p>Aqui entram fotos reais, publicadas com autorização das clientes.</p></div><div class="three port"><figure><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: Castanho com luz"><rect width="400" height="400" fill="var(--soft)"/><path d="M60 400C60 230 210 250 190 120S250 40 300 0" fill="none" stroke="var(--accent)" stroke-width="26" stroke-linecap="round"/></svg><figcaption><strong>Castanho com luz</strong><span>Cor</span></figcaption></figure>
+<figure><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: Curto reto"><rect width="400" height="400" fill="var(--soft)"/><path d="M80 0V250Q80 330 200 330T330 400" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg><figcaption><strong>Curto reto</strong><span>Corte</span></figcaption></figure>
+<figure><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: Ondas soltas"><rect width="400" height="400" fill="var(--soft)"/><path d="M0 90C130 20 130 190 260 120S330 260 400 210M0 180C130 110 130 280 260 210S330 350 400 300" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg><figcaption><strong>Ondas soltas</strong><span>Finalização</span></figcaption></figure></div></div></section>
+<!-- DEPOIMENTOS -->
+<section><div class="w"><div class="head"><h2>Quem passou pela cadeira</h2></div><div class="three"><blockquote><p>“Entendi o que ia ser feito antes de a tesoura encostar no cabelo.”</p><footer>Cliente A</footer></blockquote>
+<blockquote><p>“Marquei pelo WhatsApp em uma conversa curta.”</p><footer>Cliente B</footer></blockquote>
+<blockquote><p>“Aprendi a cuidar da cor em casa sem complicação.”</p><footer>Cliente C</footer></blockquote></div></div></section>
+<!-- PERGUNTAS FREQUENTES -->
+<section id="duvidas" class="faq"><div class="w"><div class="head"><h2>Antes de marcar</h2></div><div><details><summary>Como faço para agendar?</summary><p>Chame no WhatsApp ou deixe seu contato no formulário. O horário vale depois da confirmação.</p></details>
+<details><summary>Sei o valor antes?</summary><p>Passamos uma estimativa no agendamento e confirmamos após a avaliação, antes de começar.</p></details>
+<details><summary>Preciso saber o que quero?</summary><p>Não. Traga uma referência, se tiver, e decidimos juntas na avaliação.</p></details>
+<details><summary>Posso remarcar?</summary><p>Sim. Avise pelo WhatsApp com antecedência.</p></details></div></div></section>
+<!-- CONTATO: 3 campos -->
+<section id="contato" class="contact"><div class="w"><div class="head"><h2>Vamos marcar?</h2><p>Deixe três informações ou fale direto no WhatsApp.</p><div><a class="link" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Abrir WhatsApp</a></div></div>
+<form id="f"><label for="nome">Nome<input id="nome" autocomplete="name" required></label><label for="tel">WhatsApp com DDD<input id="tel" type="tel" autocomplete="tel" required></label><label for="quando">O que você quer fazer e quando?<input id="quando" required></label><button class="btn" type="submit">Pedir horário</button><p id="ok" role="status"></p></form></div></section>
+</main>
+<footer class="w end"><p><strong>Estúdio Fio</strong></p><p>Site por ShadOwn Studio</p></footer>
+<a class="btn float" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">WhatsApp</a>
+<script>
+// Demonstração: o formulário não envia nem grava dados.
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').textContent='Demonstração: nada foi enviado. No site final, o pedido chega ao salão.';});
+</script>
+<!-- ===== CONFIGURACIÓN DE LA PLANTILLA: cambiá solo estos datos ===== -->
+<script>
+window.NEGOCIO = {
+  nombre: "Estúdio Fio",
+  whatsapp: "5500000000000"   // número con código de país, sin + ni espacios
+};
+</script>
+<script>
+(function(){
+  var n = window.NEGOCIO;
+  // Todos los botones de WhatsApp usan el número de arriba
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+    if (a.closest('.sh-sello')) return;
+    a.href = a.href.replace(/wa\.me\/\d*/, 'wa.me/' + n.whatsapp);
+  });
+  // Sombra del encabezado al bajar
+  var h = document.querySelector('header');
+  if (h) addEventListener('scroll', function(){ h.classList.toggle('sh-scrolled', scrollY > 8); }, {passive:true});
+  // Aparición suave de las secciones
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('sh-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('main section, main > article, footer').forEach(function(el, i){ if (i === 0) return; el.classList.add('sh-rev'); io.observe(el); });
+  }
+})();
+</script>
+<!-- Sello de vitrina: borrar este bloque al entregar el sitio al cliente -->
+<div class="sh-sello" role="complementary" aria-label="Plantilla de ShadOwn Studio"><span>Plantilla ShadOwn</span><a href="https://wa.me/5491140962435?text=Ol%C3%A1%20ShadOwn%2C%20quero%20o%20modelo%20fio" rel="noopener">Quero esta</a><button type="button" aria-label="Cerrar" onclick="this.parentNode.remove()">×</button></div>
+</body>
+</html>

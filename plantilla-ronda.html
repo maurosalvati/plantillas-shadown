@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sumá a la persona que le falta a tu equipo | Ronda</title>
+<!--
+  DEMO ShadOwn Studio · Agencias de RR. HH. · estilo CÁLIDO / COMERCIAL · es-AR
+  EMPRESA FICTICIA. Para adaptarla a un cliente real (en este orden):
+    1. Colores y tipografías: bloque :root (arriba del <style>).
+    2. Textos: cada bloque empieza con un comentario "=== SECCIÓN ===".
+    3. WhatsApp: buscar y reemplazar 5490000000000 (NÚMERO DE EJEMPLO, no existe) en todo el archivo
+       y también el número visible "+54 9 00 0000-0000" en Contacto.
+    4. Nombre: buscar "Ronda". Ciudad: buscar "tu ciudad".
+    5. Reemplazar todo lo marcado "ejemplo – reemplazar por el del cliente".
+    6. Confirmar con el cliente cada promesa marcada "CONFIRMAR".
+    7. "Personal eventual": dejarlo SOLO si la empresa está habilitada como empresa de
+       servicios eventuales ante la Secretaría de Trabajo.
+    8. Al publicar en el dominio del cliente: pasar title/meta/JSON-LD al <head>, usar
+       <html lang="es-AR">, QUITAR el noindex y la barra de demo, y enlazar la política de privacidad.
+-->
+<meta name="description" content="Consultora de recursos humanos en tu ciudad: selección de personal, búsquedas especiales y evaluación de candidatos.">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Ronda | Selección de personal">
+<meta property="og:description" content="Contanos a quién buscás y armamos la búsqueda con vos.">
+<meta name="theme-color" content="#B3124A">
+
+<!-- JSON-LD básico: completar dirección, teléfono y zona SOLO con datos reales.
+     Las preguntas deben decir lo mismo que la sección "PREGUNTAS". -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EmploymentAgency",
+      "name": "Ronda",
+      "description": "Consultora de recursos humanos: selección de personal, búsquedas especiales, personal eventual y evaluación de candidatos.",
+      "knowsAbout": ["Selección de personal", "Búsqueda de mandos medios", "Evaluación de candidatos", "Personal eventual"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"¿Cuánto cuesta contratar la consultora?","acceptedAnswer":{"@type":"Answer","text":"Depende del puesto y de la cantidad de vacantes. Antes de empezar te pasamos el valor y la forma de pago por escrito."}},
+        {"@type":"Question","name":"¿En cuánto tiempo voy a ver candidatos?","acceptedAnswer":{"@type":"Answer","text":"Cambia según el perfil y la zona. Cuando cerramos el perfil, acordamos con vos una fecha para la primera terna."}},
+        {"@type":"Question","name":"¿Qué pasa si la persona no continúa?","acceptedAnswer":{"@type":"Answer","text":"La propuesta detalla las condiciones de reposición: plazo y casos cubiertos. Las leés antes de aprobar."}},
+        {"@type":"Question","name":"¿Postularme tiene algún costo?","acceptedAnswer":{"@type":"Answer","text":"No. El servicio lo paga la empresa que busca. No te vamos a pedir plata ni que compres un curso."}},
+        {"@type":"Question","name":"¿Qué hacen con mis datos?","acceptedAnswer":{"@type":"Answer","text":"Los usamos para las búsquedas que te informamos. Podés pedirnos verlos, corregirlos o borrarlos."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+
+<style>
+/* Layout: franjas de color pleno con bordes en onda; una mesa vista desde arriba con una silla
+   libre como imagen central; búsquedas en carrusel; barra de WhatsApp abajo en el celular. */
+
+/* ============ VARIABLES: ajustá acá colores y tipografías ============ */
+:root{
+  color-scheme: light;                 /* demo de aspecto único (claro y cálido) */
+  --frutilla:#B3124A;                  /* color de marca: portada y detalles (texto blanco) */
+  --frutilla-osc:#8C0C39;              /* hover */
+  --mandarina:#FF8B2C;                 /* franja de contacto (texto oscuro) */
+  --limon:#FFD84D;                     /* botón principal (texto oscuro) */
+  --limon-hover:#FFE480;
+  --rosa:#FFD3DC;                      /* franja suave */
+  --durazno:#FFE3CC;                   /* tarjetas suaves */
+  --fondo:#FFF7F2;                     /* fondo general */
+  --blanco:#FFFFFF;
+  --tinta:#2D150C;                     /* texto principal (marrón café) */
+  --tinta-2:#664336;                   /* texto secundario */
+  --sobre-frutilla:#FFE3EA;            /* texto secundario sobre frutilla */
+  --zap:#0E6B3C;                       /* WhatsApp (texto blanco) */
+  --zap-hover:#09522D;
+  --borde-campo:#8D6455;               /* borde de campos (contraste 3:1) */
+  --fuente-titulo:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --fuente-texto:"Nunito Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --radio:28px;
+  --largura:1120px;
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 82px)}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1.0625rem/1.6 var(--fuente-texto)}
+h1,h2,h3{font-family:var(--fuente-titulo);font-weight:800;margin:0;line-height:1.06;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(2.5rem,9.4vw,4.5rem);letter-spacing:-.022em}
+h2{font-size:clamp(2rem,6vw,3.1rem);letter-spacing:-.018em}
+h3{font-size:1.4rem;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+svg{max-width:100%}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.sobre-frutilla :focus-visible{outline-color:var(--limon)}
+.wrap{width:100%;max-width:calc(var(--largura) + 40px);margin:0 auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:4rem}
+.cab{display:grid;gap:.75rem;max-width:36rem;margin-bottom:2.25rem}
+.cab p{font-size:1.15rem;color:var(--tinta-2)}
+.saltar{position:absolute;left:-999px}
+.saltar:focus{left:12px;top:12px;z-index:60;background:var(--blanco);color:var(--tinta);padding:.5rem .8rem;border-radius:10px}
+/* etiqueta discreta para todo lo que es ejemplo */
+.etiqueta{display:inline-block;font-size:.76rem;font-weight:700;line-height:1.35;color:var(--tinta-2);
+  background:var(--blanco);border:1px dashed currentColor;border-radius:8px;padding:.14rem .55rem}
+/* borde en onda entre franjas */
+.onda{display:block;width:100%;height:36px}
+
+/* ============ BOTONES ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:54px;
+  padding:.75rem 1.5rem;border:0;border-radius:18px;font:700 1.08rem/1.2 var(--fuente-titulo);
+  text-decoration:none;cursor:pointer;text-align:center;transition:background-color .15s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-limon{background:var(--limon);color:var(--tinta)}
+.btn-limon:hover{background:var(--limon-hover)}
+.btn-zap{background:var(--zap);color:var(--blanco)}
+.btn-zap:hover{background:var(--zap-hover)}
+.btn-borde{background:transparent;color:var(--blanco);box-shadow:inset 0 0 0 2px var(--blanco)}
+.btn-borde:hover{background:var(--frutilla-osc)}
+.btn-tinta{background:var(--tinta);color:var(--blanco)}
+.btn-tinta:hover{background:var(--frutilla-osc)}
+
+/* ============ BARRA DE DEMO + ENCABEZADO ============ */
+.aviso{background:var(--tinta);color:var(--blanco);font-size:.84rem;text-align:center}
+.aviso .wrap{padding-block:.45rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--frutilla);color:var(--blanco)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:35;background:var(--frutilla)}
+.tope{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:72px}
+.marca{display:flex;align-items:center;gap:.65rem;text-decoration:none;font:800 1.35rem/1.05 var(--fuente-titulo)}
+.marca svg{width:42px;height:42px;flex:none}
+.marca small{display:block;font:400 .78rem/1.35 var(--fuente-texto);color:var(--sobre-frutilla)}
+nav{display:none;gap:1.75rem;font-weight:700}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em;text-decoration-color:var(--limon)}
+.tope .btn{display:none;min-height:46px;font-size:1rem;padding:.45rem 1.1rem}
+
+/* ============ PORTADA ============ */
+.portada{background:var(--frutilla);color:var(--blanco)}
+.portada .wrap{display:grid;gap:1.5rem;padding-block:1.75rem 1.5rem}
+.portada-texto{display:grid;gap:1.35rem;align-content:center;min-width:0}
+.portada h1 span{color:var(--limon)}
+.bajada{font-size:1.2rem;color:var(--sobre-frutilla);max-width:33rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.85rem}
+.chiquito{font-size:.95rem;color:var(--sobre-frutilla)}
+.mesa{margin:0;min-width:0;align-self:center;justify-self:center;width:100%;max-width:520px;display:grid;gap:.4rem;justify-items:center}
+.mesa svg{display:block;width:100%;height:auto}
+.mesa figcaption{font-size:.85rem;color:var(--sobre-frutilla);text-align:center}
+
+/* ============ SERVICIOS ============ */
+.servicios-grilla{display:grid;gap:1.25rem}
+.destacado{background:var(--durazno);border-radius:var(--radio);padding:1.6rem;display:grid;gap:1rem;align-content:start;justify-items:start;min-width:0}
+.destacado svg{width:100%;max-width:340px;height:auto;justify-self:center}
+.destacado h3{font-size:clamp(1.7rem,4vw,2.2rem)}
+.destacado ul{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
+.destacado li{display:grid;grid-template-columns:20px 1fr;gap:.6rem;align-items:start;font-weight:700}
+.destacado li::before{content:"";width:14px;height:14px;margin-top:.45rem;border-radius:50%;background:var(--frutilla)}
+.lista-serv{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem;min-width:0}
+.lista-serv li{background:var(--blanco);border-radius:var(--radio);padding:1.35rem;display:grid;grid-template-columns:60px 1fr;gap:1.1rem;align-items:start;box-shadow:0 10px 30px -18px rgba(45,21,12,.35);min-width:0}
+.lista-serv svg{width:60px;height:60px}
+.lista-serv div{display:grid;gap:.4rem;justify-items:start;min-width:0}
+.lista-serv p{color:var(--tinta-2)}
+.pedir{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--frutilla);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.pedir:hover{color:var(--frutilla-osc);text-decoration-thickness:4px}
+
+/* ============ CAMINO (proceso) ============ */
+.camino{background:var(--rosa);padding-block:0}
+.camino .wrap{padding-block:2.5rem}
+.camino .cab p{color:var(--tinta)}
+.paradas{list-style:none;margin:0;padding:0;display:grid;counter-reset:parada}
+.paradas li{counter-increment:parada;position:relative;display:grid;grid-template-columns:56px 1fr;column-gap:1.1rem;padding-bottom:1.75rem;min-width:0}
+.paradas li:last-child{padding-bottom:0}
+.paradas li::before{content:counter(parada);grid-row:span 2;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--frutilla);color:var(--blanco);font:800 1.5rem/1 var(--fuente-titulo);z-index:1}
+.paradas li:not(:last-child)::after{content:"";position:absolute;left:26px;top:56px;bottom:0;border-left:4px dotted var(--frutilla)}
+
+/* ============ BÚSQUEDAS ABIERTAS (carrusel) ============ */
+.carrusel{list-style:none;margin:0;padding:4px 4px 18px;display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,330px);gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;min-width:0}
+.puesto{scroll-snap-align:start;background:var(--blanco);border-radius:var(--radio);overflow:hidden;display:grid;grid-template-rows:auto 1fr;box-shadow:0 10px 30px -18px rgba(45,21,12,.45);min-width:0}
+.puesto-tapa{height:112px;display:grid;place-items:center}
+.puesto-tapa svg{width:84px;height:84px}
+.c-limon{background:var(--limon)} .c-rosa{background:var(--rosa)} .c-mandarina{background:var(--mandarina)}
+.puesto-info{padding:1.25rem;display:grid;gap:.65rem;align-content:start;justify-items:start}
+.puesto-info p{color:var(--tinta-2);font-size:.98rem}
+.puesto-info .btn{width:100%;margin-top:.35rem}
+.flechas{display:flex;gap:.6rem;margin-top:.4rem}
+.flechas button{width:48px;height:48px;border-radius:50%;border:2px solid var(--tinta);background:transparent;color:var(--tinta);cursor:pointer;display:grid;place-items:center}
+.flechas button:hover{background:var(--tinta);color:var(--blanco)}
+.flechas svg{width:22px;height:22px}
+.sin-costo{margin-top:1.25rem;font-weight:700;max-width:36rem}
+
+/* ============ TESTIMONIOS (ejemplos) ============ */
+.voces{background:var(--limon)}
+.voces .cab p{color:var(--tinta)}
+.citas{display:grid;gap:1.5rem}
+.cita{margin:0;background:var(--blanco);border-radius:var(--radio);padding:1.5rem;display:grid;gap:1.1rem;align-content:space-between;justify-items:start;min-width:0}
+.cita blockquote{margin:0;font:700 1.35rem/1.4 var(--fuente-titulo);text-wrap:pretty}
+.cita figcaption{display:grid;grid-template-columns:60px 1fr;gap:.85rem;align-items:center;width:100%}
+.cita figcaption svg{width:60px;height:60px}
+.cita figcaption b{display:block;line-height:1.35;margin-bottom:.3rem}
+
+/* ============ PREGUNTAS ============ */
+.preguntas .wrap{display:grid;gap:1rem}
+.preguntas .cab{align-content:start}
+.faq{min-width:0}
+details{border-bottom:2px solid var(--rosa)}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr 36px;gap:1rem;align-items:center;padding:1.05rem 0;font:700 1.18rem/1.35 var(--fuente-titulo)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:36px;height:36px;border-radius:12px;background:var(--rosa);display:grid;place-items:center;font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"−";background:var(--frutilla);color:var(--blanco)}
+details p{padding:0 0 1.25rem;color:var(--tinta-2);max-width:40rem}
+
+/* ============ CONTACTO ============ */
+.contacto{background:var(--mandarina);padding-block:0}
+.contacto .wrap{display:grid;gap:2rem;padding-block:2rem 4rem}
+.contacto-texto{display:grid;gap:1.1rem;align-content:start;justify-items:start;min-width:0}
+.contacto-texto p{font-size:1.15rem;max-width:30rem}
+.numero{user-select:all;font-weight:700}
+form{display:grid;gap:1.05rem;background:var(--blanco);border-radius:var(--radio);padding:1.4rem;min-width:0;box-shadow:0 20px 40px -24px rgba(45,21,12,.6)}
+label{display:grid;gap:.35rem;font-weight:700}
+input,textarea{width:100%;font:400 1.0625rem/1.5 var(--fuente-texto);color:var(--tinta);background:var(--fondo);border:2px solid var(--borde-campo);border-radius:14px;padding:.75rem .9rem}
+textarea{resize:vertical;min-height:7rem}
+::placeholder{color:var(--tinta-2);opacity:1}
+.nota{font-size:.9rem;color:var(--tinta-2)}
+#respuesta{display:grid;gap:.8rem;justify-items:start;background:var(--durazno);border-radius:14px;padding:1rem}
+
+/* ============ PIE + BARRA FIJA ============ */
+footer{background:var(--tinta);color:var(--blanco);font-size:.95rem}
+footer .wrap{padding-block:2.25rem 7rem;display:grid;gap:.5rem}
+/* celular: barra inferior; escritorio: botón flotante a la derecha */
+.barra{position:fixed;z-index:32;left:0;right:0;bottom:0;background:var(--blanco);box-shadow:0 -8px 24px -14px rgba(45,21,12,.5);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.barra .btn{width:100%;min-height:50px}
+
+/* ============ PANTALLAS MÁS GRANDES ============ */
+@media (min-width:640px){
+  .tope .btn{display:inline-flex}
+  .citas{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:479px){
+  .acciones .btn{width:100%}
+}
+@media (min-width:860px){
+  .carrusel{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}
+  .flechas{display:none}
+  .paradas{grid-template-columns:repeat(4,1fr);column-gap:1.5rem}
+  .paradas li{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;row-gap:.6rem;padding-bottom:0;align-content:start}
+  .paradas li::before{grid-row:auto;margin-bottom:.5rem}
+  .paradas li:not(:last-child)::after{left:64px;right:-1.2rem;top:26px;bottom:auto;border-left:0;border-top:4px dotted var(--frutilla)}
+  .preguntas .wrap{grid-template-columns:.8fr 1.2fr;gap:3.5rem}
+}
+@media (min-width:980px){
+  nav{display:flex}
+  .portada .wrap{grid-template-columns:1.05fr .95fr;gap:2rem;padding-block:3rem 2rem}
+  .servicios-grilla{grid-template-columns:.95fr 1.05fr}
+  .contacto .wrap{grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .barra{left:auto;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));background:transparent;box-shadow:none;padding:0}
+  .barra .btn{width:auto;box-shadow:0 0 0 3px var(--blanco),0 10px 26px rgba(45,21,12,.35)}
+  footer .wrap{padding-block:2.25rem 5.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+
+<!-- Íconos reutilizados: conversación y flecha -->
+<meta name="robots" content="noindex, follow"><!-- plantilla de vitrina: sacar esta línea en el sitio del cliente -->
+<style id="pulido-shadown">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+a[href*="wa.me"]:hover,button:hover{transform:translateY(-2px)}
+a[href*="wa.me"]:active,button:active{transform:translateY(0)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header.sh-scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.sh-rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.sh-rev.sh-in{opacity:1;transform:none}
+.sh-sello{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#1F2F2F;color:#F5FFFA;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.sh-sello a{background:#20B2AA;color:#1F2F2F;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700}
+.sh-sello button{background:none;border:0;color:#F5FFFA;opacity:.6;cursor:pointer;font-size:16px;padding:0 6px}
+@media (max-width:640px){.sh-sello span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sh-rev{opacity:1;transform:none;transition:none}a,button{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/>
+  </symbol>
+  <symbol id="ico-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16M13 5l7 7-7 7"/>
+  </symbol>
+</svg>
+
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<!-- === BARRA DE DEMOSTRACIÓN (quitar en el sitio real) === -->
+
+
+<!-- === ENCABEZADO === -->
+<header class="sobre-frutilla">
+  <div class="wrap tope">
+    <a class="marca" href="#contenido">
+      <!-- logo provisorio: una ronda que se completa. Reemplazar por el logo del cliente -->
+      <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="66 22" stroke-linecap="round" transform="rotate(-10 21 21)"/><circle cx="31.5" cy="11.5" r="6" fill="#FFD84D"/></svg>
+      <span>Ronda<small>Recursos humanos</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Para empresas</a><a href="#camino">Cómo trabajamos</a><a href="#busquedas">Búsquedas</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-limon" href="#contacto">Pedir propuesta</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- === PORTADA: propuesta de valor === -->
+<div class="portada sobre-frutilla">
+  <div class="wrap">
+    <div class="portada-texto">
+      <h1>Sumá a la persona que <span>le falta a tu equipo</span></h1>
+      <p class="bajada">Somos una consultora de recursos humanos en tu ciudad. Buscamos y entrevistamos para que vos decidas entre pocas personas y con buena información.</p>
+      <div class="acciones" id="acciones-portada">
+        <!-- NÚMERO DE EJEMPLO: reemplazar 5490000000000 -->
+        <a class="btn btn-limon" href="https://wa.me/5490000000000?text=Hola%2C%20quiero%20sumar%20a%20alguien%20a%20mi%20equipo.%20%C2%BFPodemos%20charlar%3F" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#ico-chat"/></svg>Contanos a quién buscás</a>
+        <a class="btn btn-borde" href="#busquedas">Estoy buscando trabajo</a>
+      </div>
+      <p class="chiquito">Para postularte no se paga nada.</p><!-- CONFIRMAR -->
+    </div>
+
+    <!-- Ilustración de portada: mesa vista desde arriba. Se puede reemplazar por una foto real del equipo -->
+    <figure class="mesa">
+      <svg viewBox="0 0 600 600" role="img" aria-label="Ilustración de una mesa redonda vista desde arriba, con cinco personas, mate y medialunas, y una silla libre esperando a la próxima">
+        <circle cx="300" cy="300" r="268" fill="#C9285D"/>
+        <!-- mesa -->
+        <circle cx="300" cy="300" r="128" fill="#FFE3CC"/>
+        <circle cx="300" cy="300" r="108" fill="none" stroke="#F2C6A0" stroke-width="6"/>
+        <!-- persona 1 (arriba). Cada una se gira 60 grados -->
+        <g><rect x="256" y="52" width="88" height="40" rx="20" fill="#6E0A2D"/><ellipse cx="300" cy="118" rx="68" ry="38" fill="#FFD84D"/><circle cx="300" cy="112" r="34" fill="#3A1F14"/><path d="M252 128q-6 34 24 50M348 128q6 34-24 50" stroke="#FFD84D" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="279" cy="181" r="11" fill="#C98562"/><circle cx="321" cy="181" r="11" fill="#C98562"/></g>
+        <g transform="rotate(120 300 300)"><rect x="256" y="52" width="88" height="40" rx="20" fill="#6E0A2D"/><ellipse cx="300" cy="118" rx="68" ry="38" fill="#FF8B2C"/><circle cx="300" cy="112" r="34" fill="#E0A15A"/><circle cx="300" cy="82" r="17" fill="#E0A15A"/><path d="M252 128q-6 34 24 50M348 128q6 34-24 50" stroke="#FF8B2C" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="279" cy="181" r="11" fill="#F2C29B"/><circle cx="321" cy="181" r="11" fill="#F2C29B"/></g>
+        <g transform="rotate(180 300 300)"><rect x="256" y="52" width="88" height="40" rx="20" fill="#6E0A2D"/><ellipse cx="300" cy="118" rx="68" ry="38" fill="#FFD3DC"/><circle cx="300" cy="112" r="34" fill="#171010"/><path d="M252 128q-6 34 24 50M348 128q6 34-24 50" stroke="#FFD3DC" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="279" cy="181" r="11" fill="#8D5638"/><circle cx="321" cy="181" r="11" fill="#8D5638"/></g>
+        <g transform="rotate(240 300 300)"><rect x="256" y="52" width="88" height="40" rx="20" fill="#6E0A2D"/><ellipse cx="300" cy="118" rx="68" ry="38" fill="#FFF7F2"/><ellipse cx="300" cy="112" rx="40" ry="36" fill="#8A3B1E"/><path d="M252 128q-6 34 24 50M348 128q6 34-24 50" stroke="#FFF7F2" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="279" cy="181" r="11" fill="#E8B08A"/><circle cx="321" cy="181" r="11" fill="#E8B08A"/></g>
+        <g transform="rotate(300 300 300)"><rect x="256" y="52" width="88" height="40" rx="20" fill="#6E0A2D"/><ellipse cx="300" cy="118" rx="68" ry="38" fill="#FFB45E"/><circle cx="300" cy="112" r="34" fill="#B9B2AC"/><path d="M252 128q-6 34 24 50M348 128q6 34-24 50" stroke="#FFB45E" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="279" cy="181" r="11" fill="#B97652"/><circle cx="321" cy="181" r="11" fill="#B97652"/></g>
+        <!-- mate con bombilla -->
+        <circle cx="272" cy="284" r="27" fill="#6B3A1F"/><circle cx="272" cy="284" r="17" fill="#7C9440"/><path d="M272 284l-30-40" stroke="#8E8782" stroke-width="7" stroke-linecap="round"/>
+        <!-- plato con medialunas -->
+        <circle cx="336" cy="332" r="42" fill="#FFFFFF"/>
+        <g fill="#D88A2D" stroke="#A9641B" stroke-width="2.5" stroke-linejoin="round">
+          <path transform="translate(331 318) rotate(-20)" d="M-27 12Q0-30 27 12Q13 0 0 0Q-13 0-27 12Z"/>
+          <path transform="translate(342 348) rotate(160)" d="M-27 12Q0-30 27 12Q13 0 0 0Q-13 0-27 12Z"/>
+        </g>
+        <!-- papeles -->
+        <rect x="318" y="226" width="48" height="60" rx="5" fill="#FFFFFF" transform="rotate(24 342 256)"/><path d="M332 244l26 12M328 256l26 12M324 268l18 8" stroke="#B3124A" stroke-width="4" stroke-linecap="round"/>
+        <!-- silla libre (posición 60 grados) -->
+        <g><!-- silla libre -->
+          <circle cx="458" cy="209" r="58" fill="#FFD84D"/>
+          <circle cx="458" cy="209" r="44" fill="none" stroke="#2D150C" stroke-width="4" stroke-dasharray="10 9"/>
+          <path d="M458 188v42M437 209h42" stroke="#2D150C" stroke-width="8" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <figcaption>La silla libre es la búsqueda que arrancamos con vos.</figcaption>
+    </figure>
+  </div>
+  <svg class="onda" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36V18C150-4 300-4 450 14s300 20 450 2 220-18 300 0v20z" fill="#FFF7F2"/></svg>
+</div>
+
+<!-- === SERVICIOS (CONFIRMAR: dejar solo los que ofrece el cliente) === -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="cab"><h2>¿Con qué te damos una mano?</h2><p>Para empresas, comercios y pymes que necesitan sumar gente sin descuidar el día a día.</p></div>
+    <div class="servicios-grilla">
+      <article class="destacado">
+        <svg viewBox="0 0 340 190" aria-hidden="true">
+          <rect x="38" y="30" width="130" height="146" rx="14" fill="#FFFFFF" transform="rotate(-9 103 103)"/>
+          <rect x="94" y="20" width="140" height="156" rx="14" fill="#FFFFFF" stroke="#FF8B2C" stroke-width="4"/>
+          <circle cx="132" cy="62" r="22" fill="#FFD3DC"/><circle cx="132" cy="56" r="9" fill="#B3124A"/><path d="M117 76q15-18 30 0" fill="#B3124A"/>
+          <path d="M166 54h48M166 70h34M118 106h92M118 126h92M118 146h60" stroke="#2D150C" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+          <circle cx="246" cy="112" r="46" fill="#FFD84D" fill-opacity=".75" stroke="#B3124A" stroke-width="10"/><path d="M280 146l32 30" stroke="#B3124A" stroke-width="16" stroke-linecap="round"/>
+        </svg>
+        <h3>Selección de personal</h3>
+        <p>Nos ocupamos de la búsqueda de punta a punta para puestos administrativos, comerciales y operativos.</p>
+        <ul><li>Perfil armado con vos</li><li>Aviso, filtrado y entrevistas</li><li>Informe de cada persona de la terna</li></ul><!-- CONFIRMAR -->
+        <a class="btn btn-tinta" href="https://wa.me/5490000000000?text=Hola%2C%20necesito%20ayuda%20con%20una%20selecci%C3%B3n%20de%20personal." target="_blank" rel="noopener">Quiero iniciar una búsqueda</a>
+      </article>
+      <ul class="lista-serv">
+        <li><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#FFD3DC"/><circle cx="30" cy="30" r="17" fill="none" stroke="#B3124A" stroke-width="5"/><circle cx="30" cy="30" r="6" fill="#B3124A"/><path d="M30 6v10M30 44v10M6 30h10M44 30h10" stroke="#B3124A" stroke-width="5" stroke-linecap="round"/></svg>
+          <div><h3>Mandos medios y perfiles difíciles</h3><p>Contactamos de forma reservada a personas que hoy no están mirando avisos.</p>
+          <a class="pedir" href="https://wa.me/5490000000000?text=Hola%2C%20busco%20un%20perfil%20dif%C3%ADcil%20de%20conseguir." target="_blank" rel="noopener">Consultar por este perfil</a></div></li>
+        <!-- DEJAR SOLO si la empresa está habilitada como empresa de servicios eventuales -->
+        <li><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#FFD84D"/><rect x="13" y="17" width="34" height="30" rx="6" fill="#FFFFFF" stroke="#2D150C" stroke-width="3"/><path d="M13 27h34M22 12v9M38 12v9" stroke="#2D150C" stroke-width="3" stroke-linecap="round"/><path d="M23 37l5 5 10-10" stroke="#B3124A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><h3>Personal eventual</h3><p>Refuerzo por temporada, reemplazos o picos de trabajo, dentro de lo que permite la ley.</p>
+          <a class="pedir" href="https://wa.me/5490000000000?text=Hola%2C%20necesito%20personal%20eventual." target="_blank" rel="noopener">Consultar por refuerzos</a></div></li>
+        <li><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#FF8B2C"/><path d="M12 18a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H29L17 49v-10a8 8 0 0 1-5-8z" fill="#FFFFFF" stroke="#2D150C" stroke-width="3" stroke-linejoin="round"/><path d="M21 20h18M21 29h11" stroke="#2D150C" stroke-width="3" stroke-linecap="round"/></svg>
+          <div><h3>Evaluación de candidatos</h3><p>Una segunda mirada antes de decidir. Si hacen falta psicotécnicos, los toma un profesional matriculado.</p>
+          <a class="pedir" href="https://wa.me/5490000000000?text=Hola%2C%20quiero%20evaluar%20candidatos%20que%20ya%20tengo." target="_blank" rel="noopener">Consultar por evaluaciones</a></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- === CÓMO TRABAJAMOS (CONFIRMAR el proceso con el cliente) === -->
+<section id="camino" class="camino">
+  <svg class="onda" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v14C1050 36 900 36 750 20S450 0 300 18 80 36 0 18z" fill="#FFF7F2"/></svg>
+  <div class="wrap">
+    <div class="cab"><h2>De tu mensaje a la bienvenida</h2><p>Cuatro paradas, y en cada una sabés cómo sigue.</p></div>
+    <ol class="paradas">
+      <li><h3>Nos contás</h3><p>El puesto, el horario, lo que no puede faltar y para cuándo lo necesitás.</p></li>
+      <li><h3>Cerramos el perfil</h3><p>Te mandamos el perfil y la propuesta por escrito para que los apruebes.</p></li>
+      <li><h3>Buscamos y entrevistamos</h3><p>Publicamos, filtramos y conversamos con cada persona. Te avisamos cómo viene.</p></li>
+      <li><h3>Elegís y acompañamos</h3><p>Conocés a la terna, decidís y seguimos en contacto durante las primeras semanas.</p></li>
+    </ol>
+  </div>
+  <svg class="onda" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36V18C150-4 300-4 450 14s300 20 450 2 220-18 300 0v20z" fill="#FFF7F2"/></svg>
+</section>
+
+<!-- === BÚSQUEDAS ABIERTAS (todas son ejemplos) === -->
+<section id="busquedas">
+  <div class="wrap">
+    <div class="cab"><h2>Búsquedas abiertas</h2><p>¿Querés trabajar? Elegí una y escribinos. El mensaje ya sale con el código.</p></div>
+    <ul class="carrusel" id="carrusel" tabindex="0" aria-label="Lista de búsquedas abiertas">
+      <li class="puesto">
+        <div class="puesto-tapa c-limon"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M18 30h48l-5 44H23z" fill="#FFFFFF" stroke="#2D150C" stroke-width="4" stroke-linejoin="round"/><path d="M30 38V24a12 12 0 0 1 24 0v14" fill="none" stroke="#2D150C" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="55" r="8" fill="#B3124A"/></svg></div>
+        <div class="puesto-info"><h3>Ventas en salón</h3><p>Código EJ-01 · Presencial · Tiempo completo · tu ciudad</p>
+          <a class="btn btn-tinta" href="https://wa.me/5490000000000?text=Hola%2C%20me%20interesa%20la%20b%C3%BAsqueda%20EJ-01%20%28Ventas%20en%20sal%C3%B3n%29." target="_blank" rel="noopener" aria-label="Postularme a la búsqueda EJ-01 por WhatsApp">Postularme</a></div>
+      </li>
+      <li class="puesto">
+        <div class="puesto-tapa c-rosa"><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="20" y="10" width="44" height="64" rx="8" fill="#FFFFFF" stroke="#2D150C" stroke-width="4"/><rect x="29" y="20" width="26" height="14" rx="3" fill="#B3124A"/><g fill="#2D150C"><circle cx="32" cy="45" r="3.5"/><circle cx="42" cy="45" r="3.5"/><circle cx="52" cy="45" r="3.5"/><circle cx="32" cy="55" r="3.5"/><circle cx="42" cy="55" r="3.5"/><circle cx="52" cy="55" r="3.5"/><circle cx="32" cy="65" r="3.5"/><circle cx="42" cy="65" r="3.5"/><circle cx="52" cy="65" r="3.5"/></g></svg></div>
+        <div class="puesto-info"><h3>Administración y cobranzas</h3><p>Código EJ-02 · Híbrido · Tiempo completo · tu ciudad</p>
+          <a class="btn btn-tinta" href="https://wa.me/5490000000000?text=Hola%2C%20me%20interesa%20la%20b%C3%BAsqueda%20EJ-02%20%28Administraci%C3%B3n%20y%20cobranzas%29." target="_blank" rel="noopener" aria-label="Postularme a la búsqueda EJ-02 por WhatsApp">Postularme</a></div>
+      </li>
+      <li class="puesto">
+        <div class="puesto-tapa c-mandarina"><svg viewBox="0 0 84 84" aria-hidden="true"><g fill="#FFFFFF" stroke="#2D150C" stroke-width="4" stroke-linejoin="round"><rect x="10" y="44" width="30" height="28" rx="3"/><rect x="44" y="44" width="30" height="28" rx="3"/><rect x="27" y="12" width="30" height="28" rx="3"/></g><path d="M25 44v11M59 44v11M42 12v11" stroke="#B3124A" stroke-width="6"/></svg></div>
+        <div class="puesto-info"><h3>Depósito y expedición</h3><p>Código EJ-03 · Presencial · Turno mañana · tu ciudad</p>
+          <a class="btn btn-tinta" href="https://wa.me/5490000000000?text=Hola%2C%20me%20interesa%20la%20b%C3%BAsqueda%20EJ-03%20%28Dep%C3%B3sito%20y%20expedici%C3%B3n%29." target="_blank" rel="noopener" aria-label="Postularme a la búsqueda EJ-03 por WhatsApp">Postularme</a></div>
+      </li>
+    </ul>
+    <div class="flechas">
+      <button type="button" data-mover="-1" aria-label="Búsqueda anterior"><svg aria-hidden="true" style="rotate:180deg"><use href="#ico-flecha"/></svg></button>
+      <button type="button" data-mover="1" aria-label="Búsqueda siguiente"><svg aria-hidden="true"><use href="#ico-flecha"/></svg></button>
+    </div>
+    <p class="sin-costo">No pedimos plata, depósitos ni cursos pagos para participar de una búsqueda.</p><!-- CONFIRMAR -->
+  </div>
+</section>
+
+<!-- === PRUEBA SOCIAL (ejemplos: publicar solo testimonios reales y autorizados) === -->
+<section class="voces" aria-labelledby="t-voces">
+  <div class="wrap">
+    <div class="cab"><h2 id="t-voces">Lo que se cuenta en la ronda</h2><p>Este espacio es para las palabras de tus clientes y postulantes, con su permiso.</p></div>
+    <div class="citas">
+      <figure class="cita">
+        <blockquote>“Nos hicieron las preguntas que nosotros no nos habíamos hecho. Las entrevistas fueron mucho más claras.”</blockquote>
+        <figcaption><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#FFD3DC"/><circle cx="30" cy="27" r="17" fill="#3A1F14"/><circle cx="30" cy="31" r="13" fill="#E8B08A"/><path d="M17 27q13-3 20-11 3 8 7 10 0-15-14-15T17 27z" fill="#3A1F14"/><circle cx="25" cy="31" r="1.8" fill="#2D150C"/><circle cx="35" cy="31" r="1.8" fill="#2D150C"/><path d="M25 37q5 4 10 0" stroke="#2D150C" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 55q17-18 34 0" fill="#B3124A"/></svg>
+          <div><b>Nombre de la persona · dueña de un comercio</b></div></figcaption>
+      </figure>
+      <figure class="cita">
+        <blockquote>“Me contaron cómo seguía el proceso y me respondieron al final, con fecha y con buena onda.”</blockquote>
+        <figcaption><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#FFE3CC"/><circle cx="30" cy="30" r="14" fill="#9A6040"/><path d="M15 29q-2-19 15-19t15 19q-8-2-12-9-7 8-18 9z" fill="#171010"/><circle cx="25" cy="30" r="1.8" fill="#171010"/><circle cx="35" cy="30" r="1.8" fill="#171010"/><path d="M24 36q6 5 12 0" stroke="#171010" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 55q17-18 34 0" fill="#FF8B2C"/></svg>
+          <div><b>Nombre de la persona · postulante</b></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- === PREGUNTAS (mantener igual que el JSON-LD de arriba) === -->
+<section id="preguntas" class="preguntas" aria-labelledby="t-preguntas">
+  <div class="wrap">
+    <div class="cab"><h2 id="t-preguntas">Preguntas cortitas</h2><p>Para empresas y para quienes se postulan.</p></div>
+    <div class="faq">
+      <details open><summary>¿Cuánto cuesta contratar la consultora?</summary><p>Depende del puesto y de la cantidad de vacantes. Antes de empezar te pasamos el valor y la forma de pago por escrito.</p></details>
+      <details><summary>¿En cuánto tiempo voy a ver candidatos?</summary><p>Cambia según el perfil y la zona. Cuando cerramos el perfil, acordamos con vos una fecha para la primera terna.</p></details>
+      <details><summary>¿Qué pasa si la persona no continúa?</summary><p>La propuesta detalla las condiciones de reposición: plazo y casos cubiertos. Las leés antes de aprobar.</p></details>
+      <details><summary>¿Postularme tiene algún costo?</summary><p>No. El servicio lo paga la empresa que busca. No te vamos a pedir plata ni que compres un curso.</p></details>
+      <details><summary>¿Qué hacen con mis datos?</summary><p>Los usamos para las búsquedas que te informamos. Podés pedirnos verlos, corregirlos o borrarlos.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- === CONTACTO: WhatsApp + formulario de 3 campos === -->
+<section id="contacto" class="contacto">
+  <svg class="onda" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v14C1050 36 900 36 750 20S450 0 300 18 80 36 0 18z" fill="#FFF7F2"/></svg>
+  <div class="wrap">
+    <div class="contacto-texto">
+      <h2>¿A quién estás buscando?</h2>
+      <p>Con el puesto y la fecha alcanza para arrancar la charla.</p>
+      <a class="btn btn-zap" href="https://wa.me/5490000000000?text=Hola%2C%20quiero%20una%20propuesta%20para%20mi%20empresa." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#ico-chat"/></svg>Escribir por WhatsApp</a>
+      <p><span class="numero">+54 9 00 0000-0000</span><br></p>
+    </div>
+    <form id="formulario" novalidate>
+      <label for="nombre">Tu nombre y empresa<input type="text" id="nombre" name="nombre" autocomplete="name" required></label>
+      <label for="telefono">Tu WhatsApp<input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required></label>
+      <label for="puesto">Puesto y fecha<textarea id="puesto" name="puesto" placeholder="Por ejemplo: una persona para ventas, desde el mes que viene" required></textarea></label>
+      <button class="btn btn-tinta" type="submit">Preparar mi mensaje</button>
+      <div id="respuesta" role="status" hidden>
+        <p id="respuesta-texto"></p>
+        <a id="respuesta-enlace" class="btn btn-zap" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#ico-chat"/></svg>Abrir en WhatsApp</a>
+      </div>
+      <p class="nota">Usamos tus datos solo para responder esta consulta. Política de privacidad a incluir.</p><!-- enlazar la política real (Ley 25.326) -->
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- === PIE === -->
+<footer>
+  <div class="wrap">
+    <p><b>Ronda</b> · Recursos humanos en tu ciudad</p>
+    <p>Habilitación para servicios eventuales: a completar por el cliente, si corresponde.</p>
+    <p>Sitio por <b>ShadOwn Studio</b></p>
+  </div>
+</footer>
+
+<!-- WhatsApp siempre visible (número de ejemplo) -->
+<div class="barra" id="barra">
+  <a class="btn btn-zap" href="https://wa.me/5490000000000?text=Hola%2C%20vi%20la%20web%20y%20quiero%20consultar." target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#ico-chat"/></svg>Escribinos por WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.lang = "es-AR";
+var NUMERO = "5490000000000"; /* NÚMERO DE EJEMPLO: reemplazar */
+
+/* Carrusel de búsquedas: flechas */
+var carrusel = document.getElementById("carrusel");
+document.querySelectorAll("[data-mover]").forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    var paso = carrusel.querySelector(".puesto").offsetWidth + 18;
+    var suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    carrusel.scrollBy({ left: paso * Number(boton.dataset.mover), behavior: suave ? "smooth" : "auto" });
+  });
+});
+
+/* Formulario: en esta demo no se envía nada. Arma el mensaje para WhatsApp. */
+document.getElementById("formulario").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var campos = ["nombre", "telefono", "puesto"].map(function (id) { return document.getElementById(id); });
+  var vacio = campos.filter(function (c) { return !c.value.trim(); })[0];
+  var caja = document.getElementById("respuesta"),
+      texto = document.getElementById("respuesta-texto"),
+      enlace = document.getElementById("respuesta-enlace");
+  caja.hidden = false;
+  if (vacio) {
+    texto.textContent = "Completá el campo “" + vacio.parentNode.firstChild.textContent.trim() + "” para seguir.";
+    enlace.hidden = true;
+    vacio.focus();
+    return;
+  }
+  var mensaje = "Hola, soy " + campos[0].value.trim() + " (" + campos[1].value.trim() + "). Estoy buscando: " + campos[2].value.trim();
+  enlace.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensaje);
+  enlace.hidden = false;
+  texto.textContent = "Tu mensaje está listo. Todavía no se envió nada y en esta demo el número es de ejemplo.";
+});
+
+/* La barra fija se esconde mientras se ven los botones de la portada o el contacto, para no tapar */
+if ("IntersectionObserver" in window) {
+  var visibles = new Set();
+  var observador = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (x) { x.isIntersecting ? visibles.add(x.target) : visibles.delete(x.target); });
+    document.getElementById("barra").hidden = visibles.size > 0;
+  });
+  [document.getElementById("acciones-portada"), document.getElementById("contacto")].forEach(function (el) { observador.observe(el); });
+}
+</script>
+<!-- ===== CONFIGURACIÓN DE LA PLANTILLA: cambiá solo estos datos ===== -->
+<script>
+window.NEGOCIO = {
+  nombre: "Ronda",
+  whatsapp: "5500000000000"   // número con código de país, sin + ni espacios
+};
+</script>
+<script>
+(function(){
+  var n = window.NEGOCIO;
+  // Todos los botones de WhatsApp usan el número de arriba
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+    if (a.closest('.sh-sello')) return;
+    a.href = a.href.replace(/wa\.me\/\d*/, 'wa.me/' + n.whatsapp);
+  });
+  // Sombra del encabezado al bajar
+  var h = document.querySelector('header');
+  if (h) addEventListener('scroll', function(){ h.classList.toggle('sh-scrolled', scrollY > 8); }, {passive:true});
+  // Aparición suave de las secciones
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('sh-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('main section, main > article, footer').forEach(function(el, i){ if (i === 0) return; el.classList.add('sh-rev'); io.observe(el); });
+  }
+})();
+</script>
+<!-- Sello de vitrina: borrar este bloque al entregar el sitio al cliente -->
+<div class="sh-sello" role="complementary" aria-label="Plantilla de ShadOwn Studio"><span>Plantilla ShadOwn</span><a href="https://wa.me/5491140962435?text=Hola%20ShadOwn%2C%20quiero%20la%20plantilla%20ronda" rel="noopener">La quiero</a><button type="button" aria-label="Cerrar" onclick="this.parentNode.remove()">×</button></div>
+</body>
+</html>

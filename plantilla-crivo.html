@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Recrutamento e seleção para empresas em sua cidade | Crivo</title>
+<!--
+  DEMO ShadOwn Studio · Agências de RH · estilo sóbrio/corporativo · pt-BR
+  EMPRESA FICTÍCIA. Para adaptar a um cliente real:
+    1. Cores e fontes: bloco :root abaixo.
+    2. Textos: cada seção começa com um comentário "=== SEÇÃO ===".
+    3. WhatsApp: buscar e substituir 5500000000000 (NÚMERO DE EXEMPLO, não existe)
+       e o texto visível "+55 00 00000-0000".
+    4. Nome: buscar "Crivo". Cidade: buscar "sua cidade".
+    5. Trocar todos os itens marcados "exemplo – substituir pelo do cliente".
+    6. Serviço "Trabalho temporário": manter só se a agência tiver registro no
+       Ministério do Trabalho (Lei 6.019/1974). Preencher o número no rodapé.
+    7. Ao publicar no domínio do cliente: mover title/meta/JSON-LD para o <head>,
+       usar <html lang="pt-BR">, REMOVER o noindex e a faixa de demonstração.
+-->
+<meta name="description" content="Agência de recrutamento e seleção em sua cidade: vagas efetivas, trabalho temporário e avaliação de perfil para empresas.">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Crivo | Recrutamento e seleção">
+<meta property="og:description" content="Seleção com critérios combinados antes da busca e retorno em cada etapa.">
+<meta name="theme-color" content="#0D2C33">
+
+<!-- JSON-LD básico: completar endereço, telefone e área atendida com dados reais.
+     As perguntas devem ficar iguais às da seção "Perguntas frequentes". -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EmploymentAgency",
+      "name": "Crivo Recrutamento e Seleção",
+      "description": "Recrutamento e seleção, trabalho temporário e avaliação de perfil para empresas.",
+      "knowsAbout": ["Recrutamento e seleção", "Trabalho temporário", "Avaliação de perfil", "Gestão de pessoas"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Quanto custa o serviço para a empresa?","acceptedAnswer":{"@type":"Answer","text":"Depende do tipo e do número de vagas. A proposta chega por escrito, com valor, forma de cobrança e condições de reposição, antes de começarmos a busca."}},
+        {"@type":"Question","name":"Quanto tempo leva para receber candidatos?","acceptedAnswer":{"@type":"Answer","text":"Varia conforme o perfil e o mercado da região. Depois do alinhamento da vaga, combinamos uma data para a apresentação dos primeiros nomes."}},
+        {"@type":"Question","name":"Candidatos pagam alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Não. Quem contrata o serviço é a empresa. No trabalho temporário, a Lei 6.019/1974 proíbe cobrar do trabalhador, mesmo a título de mediação."}},
+        {"@type":"Question","name":"Quanto tempo pode durar um contrato temporário?","acceptedAnswer":{"@type":"Answer","text":"Pela Lei 6.019/1974, até 180 dias, consecutivos ou não, com prorrogação de até 90 dias se as condições que justificaram o contrato continuarem."}},
+        {"@type":"Question","name":"Como os dados dos candidatos são tratados?","acceptedAnswer":{"@type":"Answer","text":"São usados para os processos seletivos informados ao candidato, conforme a LGPD. É possível pedir acesso, correção ou exclusão."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+
+<style>
+/* Layout: uma coluna no celular; no desktop, proposta à esquerda e ficha da vaga à direita. */
+/* ============ VARIÁVEIS: ajuste aqui cores e tipografias ============ */
+:root{
+  color-scheme: light;              /* demo de visual único (claro) */
+  --tinta:#0D2C33;                  /* petróleo escuro: textos fortes e blocos escuros */
+  --tinta-2:#455C63;                /* texto secundário */
+  --fundo:#EFF3F2;                  /* fundo da página */
+  --papel:#FFFFFF;                  /* superfícies */
+  --linha:#CFDAD9;                  /* divisórias */
+  --menta:#A5DCC9;                  /* destaque (sobre fundo escuro ou como fundo) */
+  --menta-clara:#DDF1EA;            /* fundos suaves */
+  --destaque-texto:#0B6350;         /* destaque legível sobre fundo claro */
+  --zap:#0A6B3F;                    /* botão WhatsApp (texto branco) */
+  --zap-hover:#08522F;
+  --sobre-escuro:#C3D8DA;           /* texto secundário sobre petróleo */
+  --borda-campo:#6B8289;
+  --fonte-titulo:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --fonte-texto:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --raio:6px;
+  --largura:1120px;
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1rem/1.65 var(--fonte-texto)}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.05rem,6.2vw,3.3rem);letter-spacing:-.015em}
+h2{font-size:clamp(1.65rem,4.2vw,2.3rem);letter-spacing:-.01em}
+h3{font-size:1.25rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--destaque-texto);outline-offset:3px}
+.escuro :focus-visible,.depo :focus-visible,footer :focus-visible{outline-color:var(--menta)}
+.wrap{width:100%;max-width:calc(var(--largura) + 40px);margin:0 auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:3.75rem}
+.cab{display:grid;gap:.75rem;max-width:40rem;margin-bottom:2.25rem}
+.cab p{color:var(--tinta-2)}
+.pular{position:absolute;left:-999px}
+.pular:focus{left:12px;top:12px;z-index:30;background:var(--papel);padding:.5rem .75rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:500;line-height:1.35;color:var(--destaque-texto);
+  border:1px dashed currentColor;border-radius:4px;padding:.15rem .45rem}
+
+/* ============ BOTÕES ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;
+  padding:.65rem 1.2rem;border-radius:var(--raio);border:1.5px solid transparent;
+  font:600 .98rem/1.25 var(--fonte-texto);text-decoration:none;cursor:pointer;text-align:center}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-zap{background:var(--zap);color:#fff}
+.btn-zap:hover{background:var(--zap-hover)}
+.btn-linha{border-color:var(--tinta);color:var(--tinta);background:transparent}
+.btn-linha:hover{background:var(--tinta);color:#fff}
+
+/* ============ FAIXA DE DEMONSTRAÇÃO + TOPO ============ */
+.faixa{background:var(--menta);color:var(--tinta);font-size:.85rem;font-weight:500;text-align:center}
+.faixa .wrap{padding-block:.4rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--papel);border-bottom:1px solid var(--linha)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--papel)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.marca{display:flex;align-items:center;gap:.65rem;text-decoration:none;font:600 1.2rem/1.1 var(--fonte-titulo)}
+.marca svg{width:36px;height:36px;flex:none}
+.marca small{display:block;font:400 .75rem/1.4 var(--fonte-texto);color:var(--tinta-2)}
+nav{display:none;gap:1.6rem;font-weight:500;font-size:.95rem}
+nav a{text-decoration:none;padding-block:.5rem;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--destaque-texto)}
+.topo .btn{min-height:44px;padding:.45rem .9rem}
+
+/* ============ INÍCIO (HERO) ============ */
+.hero{background:var(--papel);border-bottom:1px solid var(--linha);padding-block:2.75rem 3rem}
+.hero .wrap{display:grid;gap:2.5rem}
+.hero-texto{display:grid;gap:1.25rem;align-content:start;min-width:0}
+.lead{font-size:1.15rem;color:var(--tinta-2);max-width:34rem}
+.acoes{display:flex;flex-wrap:wrap;gap:.75rem}
+.candidato{font-size:.95rem;color:var(--tinta-2)}
+.candidato a{color:var(--destaque-texto);font-weight:600}
+.provas{list-style:none;margin:0;padding:1.1rem 0 0;border-top:1px solid var(--linha);display:grid;gap:.45rem}
+.provas li{display:flex;gap:.65rem;align-items:flex-start;font-weight:500}
+.provas li::before{content:"";width:12px;height:7px;margin-top:.5rem;flex:none;
+  border-left:2.5px solid var(--destaque-texto);border-bottom:2.5px solid var(--destaque-texto);transform:rotate(-45deg)}
+/* ficha da vaga: mostra como o processo é acompanhado */
+.ficha{margin:0;background:var(--tinta);color:var(--sobre-escuro);border-radius:10px;padding:1.4rem;min-width:0;align-self:center;display:grid;gap:1.1rem}
+.ficha-topo{display:grid;gap:.3rem;justify-items:start;padding-bottom:1rem;border-bottom:1px solid #2D545D}
+.ficha-topo strong{color:#fff;font:600 1.4rem/1.25 var(--fonte-titulo)}
+.ficha .tag{color:var(--menta);margin-bottom:.35rem}
+.trilha{list-style:none;margin:0;padding:0;display:grid}
+.trilha li{position:relative;display:grid;grid-template-columns:22px 1fr;column-gap:.85rem;padding-bottom:1.05rem}
+.trilha li:last-child{padding-bottom:0}
+.trilha li:not(:last-child)::after{content:"";position:absolute;left:10px;top:24px;bottom:2px;width:2px;background:#2D545D}
+.trilha i{width:22px;height:22px;border-radius:50%;border:2px solid #6F969D;grid-row:span 2}
+.trilha .feito i{background:var(--menta);border-color:var(--menta);position:relative}
+.trilha .feito i::after{content:"";position:absolute;left:5px;top:5px;width:8px;height:4px;
+  border-left:2px solid var(--tinta);border-bottom:2px solid var(--tinta);transform:rotate(-45deg)}
+.trilha .agora i{border-color:var(--menta);box-shadow:inset 0 0 0 4px var(--tinta),inset 0 0 0 10px var(--menta)}
+.trilha b{color:#fff;font-weight:600;line-height:1.4}
+.trilha span{font-size:.88rem;line-height:1.45}
+
+/* ============ SERVIÇOS (para empresas) ============ */
+.servicos{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.servicos li{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:1.5rem;display:grid;gap:.65rem;align-content:start}
+.servicos p{color:var(--tinta-2)}
+.servicos .entrega{color:var(--tinta);font-size:.93rem;border-top:1px solid var(--linha);padding-top:.75rem}
+
+/* ============ COMO FUNCIONA ============ */
+.metodo{background:var(--papel);border-block:1px solid var(--linha)}
+.etapas{list-style:none;margin:0;padding:0;display:grid;counter-reset:etapa}
+.etapas li{counter-increment:etapa;display:grid;grid-template-columns:2.75rem 1fr;column-gap:1rem;padding-block:1.25rem;border-top:1px solid var(--linha)}
+.etapas li::before{content:counter(etapa);grid-row:span 2;font:600 1.75rem/1.2 var(--fonte-titulo);color:var(--destaque-texto)}
+.etapas p{color:var(--tinta-2)}
+
+/* ============ VAGAS (para candidatos) ============ */
+.lista-vagas{list-style:none;margin:0;padding:0;background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio)}
+.lista-vagas li{display:grid;gap:1rem;padding:1.35rem;border-top:1px solid var(--linha)}
+.lista-vagas li:first-child{border-top:0}
+.vaga-info{display:grid;gap:.45rem;justify-items:start;min-width:0}
+.dados{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.lista-vagas .dados li{display:block;padding:.15rem .55rem;border:0;border-radius:4px;background:var(--menta-clara);font-size:.85rem}
+.sem-custo{margin-top:1.1rem;color:var(--tinta-2);font-size:.95rem}
+
+/* ============ DEPOIMENTOS ============ */
+.depo{background:var(--tinta);color:#fff}
+.depo .cab p{color:var(--sobre-escuro)}
+.depo .tag{color:var(--menta)}
+.citas{display:grid;gap:1.75rem}
+.cita{margin:0;border-top:1px solid var(--menta);padding-top:1.2rem;display:grid;gap:.85rem;justify-items:start;align-content:start}
+.cita blockquote{margin:0;font:600 1.2rem/1.5 var(--fonte-titulo)}
+.cita figcaption{color:var(--sobre-escuro);font-size:.9rem}
+
+/* ============ PERGUNTAS ============ */
+.faq{max-width:48rem}
+details{border-top:1px solid var(--linha)}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.05rem 0;font-weight:600;line-height:1.45}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--destaque-texto)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 1.2rem;color:var(--tinta-2);max-width:40rem}
+
+/* ============ CONTATO ============ */
+.contato{background:var(--papel);border-top:1px solid var(--linha)}
+.contato .wrap{display:grid;gap:2.25rem}
+.contato-texto{display:grid;gap:1rem;align-content:start;justify-items:start;min-width:0}
+.contato-texto p{color:var(--tinta-2)}
+form{display:grid;gap:1rem;background:var(--fundo);border:1px solid var(--linha);border-radius:var(--raio);padding:1.4rem;min-width:0}
+label{display:grid;gap:.35rem;font-weight:500}
+input,textarea{width:100%;font:400 1rem/1.5 var(--fonte-texto);color:var(--tinta);background:var(--papel);
+  border:1px solid var(--borda-campo);border-radius:var(--raio);padding:.7rem .8rem}
+textarea{resize:vertical;min-height:6.5rem}
+.btn-enviar{background:var(--tinta);color:#fff}
+.btn-enviar:hover{background:#061C21}
+.nota{font-size:.85rem;color:var(--tinta-2)}
+#retorno{background:var(--papel);border:1px solid var(--destaque-texto);border-radius:var(--raio);padding:.9rem 1rem;display:grid;gap:.7rem;justify-items:start}
+
+/* ============ RODAPÉ + BOTÃO FLUTUANTE ============ */
+footer{background:var(--tinta);color:var(--sobre-escuro);font-size:.9rem}
+footer .wrap{padding-block:2rem 6.5rem;display:grid;gap:.5rem}
+footer b{color:#fff;font-weight:600}
+.flutuante{position:fixed;z-index:22;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  width:58px;height:58px;border-radius:50%;background:var(--zap);color:#fff;display:grid;place-items:center;
+  border:2px solid #fff;box-shadow:0 6px 18px rgba(13,44,51,.35)}
+.flutuante svg{width:28px;height:28px}
+
+/* ============ TELAS MAIORES ============ */
+@media (min-width:700px){
+  .servicos{grid-template-columns:1fr 1fr}
+  .citas{grid-template-columns:repeat(3,1fr)}
+  .etapas li{grid-template-columns:2.75rem 15rem 1fr;align-items:center}
+  .etapas li::before{grid-row:auto}
+  .lista-vagas li{grid-template-columns:1fr auto;align-items:center}
+}
+@media (min-width:940px){
+  nav{display:flex}
+  .hero{padding-block:4.5rem}
+  .hero .wrap{grid-template-columns:1.2fr .8fr;gap:4rem}
+  .contato .wrap{grid-template-columns:1fr 1fr;gap:4rem}
+}
+@media (max-width:480px){
+  .acoes .btn,.lista-vagas .btn{width:100%}
+  .topo .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<!-- Ícone genérico de conversa, reutilizado nos botões de WhatsApp -->
+<meta name="robots" content="noindex, follow"><!-- plantilla de vitrina: sacar esta línea en el sitio del cliente -->
+<style id="pulido-shadown">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+a[href*="wa.me"]:hover,button:hover{transform:translateY(-2px)}
+a[href*="wa.me"]:active,button:active{transform:translateY(0)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header.sh-scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.sh-rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.sh-rev.sh-in{opacity:1;transform:none}
+.sh-sello{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#1F2F2F;color:#F5FFFA;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.sh-sello a{background:#20B2AA;color:#1F2F2F;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700}
+.sh-sello button{background:none;border:0;color:#F5FFFA;opacity:.6;cursor:pointer;font-size:16px;padding:0 6px}
+@media (max-width:640px){.sh-sello span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sh-rev{opacity:1;transform:none;transition:none}a,button{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-conversa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/>
+  </symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+
+
+<!-- === TOPO === -->
+<header>
+  <div class="wrap topo">
+    <a class="marca" href="#conteudo">
+      <!-- logo provisório: pontos filtrados até um escolhido. Substituir pelo logo do cliente -->
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#0D2C33"/>
+        <g fill="#C3D8DA"><circle cx="9" cy="10" r="2.4"/><circle cx="18" cy="10" r="2.4"/><circle cx="27" cy="10" r="2.4"/><circle cx="13.5" cy="18" r="2.4"/><circle cx="22.5" cy="18" r="2.4"/></g>
+        <circle cx="18" cy="27" r="3.8" fill="#A5DCC9"/></svg>
+      <span>Crivo<small>Recrutamento e seleção</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#servicos">Para empresas</a><a href="#metodo">Como funciona</a><a href="#vagas">Vagas</a><a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="btn btn-linha" href="#contato">Pedir proposta</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- === INÍCIO === -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-texto">
+      <h1>Recrutamento e seleção para empresas em sua cidade</h1>
+      <p class="lead">Combinamos os critérios da vaga antes de buscar. Você recebe poucos perfis, com o motivo de cada indicação, e acompanha o processo até a contratação.</p>
+      <div class="acoes">
+        <!-- NÚMERO DE EXEMPLO: substituir 5500000000000 -->
+        <a class="btn btn-zap" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Preciso%20preencher%20uma%20vaga%20na%20minha%20empresa." target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#ico-conversa"/></svg>Falar sobre uma vaga no WhatsApp</a>
+        <a class="btn btn-linha" href="#servicos">Ver serviços</a>
+      </div>
+      <p class="candidato">Procurando emprego? <a href="#vagas">Veja as vagas abertas</a>.</p>
+      <ul class="provas"><!-- confirmar com o cliente: manter só o que ele realmente faz -->
+        <li>Perfil da vaga aprovado por escrito antes da busca</li>
+        <li>Retorno para a empresa em cada etapa</li>
+        <li>Dados de candidatos tratados conforme a LGPD</li>
+      </ul>
+    </div>
+
+    <figure class="ficha">
+      <div class="ficha-topo">
+        
+        <strong>Analista Financeiro Pleno</strong>
+        <span>Acompanhamento da vaga, como a empresa recebe</span>
+      </div>
+      <ol class="trilha">
+        <li class="feito"><i aria-hidden="true"></i><b>Perfil alinhado</b><span>Concluído: critérios e faixa salarial aprovados</span></li>
+        <li class="feito"><i aria-hidden="true"></i><b>Busca e triagem</b><span>Concluído: currículos filtrados pelos critérios</span></li>
+        <li class="agora"><i aria-hidden="true"></i><b>Entrevistas</b><span>Em andamento: conversas e referências</span></li>
+        <li><i aria-hidden="true"></i><b>Finalistas</b><span>A seguir: parecer sobre cada perfil indicado</span></li>
+        <li><i aria-hidden="true"></i><b>Contratação</b><span>A seguir: proposta, admissão e acompanhamento</span></li>
+      </ol>
+    </figure>
+  </div>
+</div>
+
+<!-- === SERVIÇOS === -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="cab"><h2>Serviços para empresas</h2><p>Contrate para uma vaga específica ou para uma demanda que se repete.</p></div>
+    <ul class="servicos">
+      <li><h3>Recrutamento e seleção</h3><p>Vagas efetivas em áreas administrativas, comerciais e operacionais.</p>
+        <p class="entrega"><strong>Você recebe:</strong> perfil da vaga, divulgação, triagem, entrevistas e parecer dos finalistas.</p></li>
+      <li><h3>Liderança e especialistas</h3><p>Busca direcionada para posições com poucos profissionais disponíveis.</p>
+        <p class="entrega"><strong>Você recebe:</strong> mapeamento do mercado, abordagem reservada e relatório de cada candidato.</p></li>
+      <!-- manter apenas se houver registro de empresa de trabalho temporário -->
+      <li><h3>Trabalho temporário</h3><p>Reforço para substituir funcionários ou atender um aumento de demanda, como prevê a lei.</p>
+        <p class="entrega"><strong>Você recebe:</strong> seleção, contrato, admissão e gestão da documentação do período.</p></li>
+      <!-- testes psicológicos são de uso exclusivo de psicólogos -->
+      <li><h3>Avaliação de perfil</h3><p>Apoio para decidir entre finalistas ou movimentar alguém da própria equipe.</p>
+        <p class="entrega"><strong>Você recebe:</strong> entrevista por competências e parecer. Testes psicológicos, quando usados, são aplicados por psicólogo.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- === COMO FUNCIONA === -->
+<section id="metodo" class="metodo">
+  <div class="wrap">
+    <div class="cab"><h2>Do pedido à contratação</h2><p>Cada etapa termina com uma entrega que a sua empresa pode conferir.</p></div>
+    <ol class="etapas">
+      <li><h3>Alinhamento da vaga</h3><p>Função, rotina, requisitos, faixa salarial e quem decide. Tudo registrado e aprovado.</p></li>
+      <li><h3>Proposta e calendário</h3><p>Valor, forma de cobrança, condições de reposição e datas de retorno por escrito.</p></li>
+      <li><h3>Busca e triagem</h3><p>Divulgação da vaga e contato com profissionais, filtrados pelos critérios combinados.</p></li>
+      <li><h3>Entrevistas e finalistas</h3><p>Você recebe os perfis indicados, com pontos fortes e pontos de atenção de cada um.</p></li>
+      <li><h3>Contratação e acompanhamento</h3><p>Apoio na proposta ao escolhido e conversa de acompanhamento nas primeiras semanas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- === VAGAS (todas são exemplos) === -->
+<section id="vagas">
+  <div class="wrap">
+    <div class="cab"><h2>Vagas abertas</h2><p>Para candidatos: escolha a vaga e fale com a equipe. Informe o código para agilizar o atendimento.</p></div>
+    <ul class="lista-vagas">
+      <li>
+        <div class="vaga-info"><h3>Assistente Administrativo</h3>
+          <ul class="dados"><li>Código EX-01</li><li>Presencial</li><li>CLT</li><li>sua cidade</li></ul></div>
+        <a class="btn btn-linha" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Tenho%20interesse%20na%20vaga%20EX-01%20%28Assistente%20Administrativo%29." target="_blank" rel="noopener" aria-label="Candidatar-me à vaga EX-01 pelo WhatsApp">Quero me candidatar</a>
+      </li>
+      <li>
+        <div class="vaga-info"><h3>Consultor de Vendas</h3>
+          <ul class="dados"><li>Código EX-02</li><li>Híbrido</li><li>CLT</li><li>sua cidade</li></ul></div>
+        <a class="btn btn-linha" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Tenho%20interesse%20na%20vaga%20EX-02%20%28Consultor%20de%20Vendas%29." target="_blank" rel="noopener" aria-label="Candidatar-me à vaga EX-02 pelo WhatsApp">Quero me candidatar</a>
+      </li>
+      <li>
+        <div class="vaga-info"><h3>Auxiliar de Logística</h3>
+          <ul class="dados"><li>Código EX-03</li><li>Presencial</li><li>Temporário</li><li>sua cidade</li></ul></div>
+        <a class="btn btn-linha" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Tenho%20interesse%20na%20vaga%20EX-03%20%28Auxiliar%20de%20Log%C3%ADstica%29." target="_blank" rel="noopener" aria-label="Candidatar-me à vaga EX-03 pelo WhatsApp">Quero me candidatar</a>
+      </li>
+    </ul>
+    <p class="sem-custo">Candidatar-se não tem custo. Não pedimos pagamento, depósito nem compra de curso para participar de processos seletivos.</p>
+  </div>
+</section>
+
+<!-- === DEPOIMENTOS (exemplos: usar só relatos reais e autorizados) === -->
+<section class="depo" aria-labelledby="t-depo">
+  <div class="wrap">
+    <div class="cab"><h2 id="t-depo">Relatos de empresas e candidatos</h2><p>Espaço reservado para depoimentos reais, publicados com autorização.</p></div>
+    <div class="citas">
+      <figure class="cita">
+        <blockquote>“Definir os critérios antes da busca fez as entrevistas renderem muito mais.”</blockquote>
+        <figcaption>Nome da pessoa · gestora de empresa contratante</figcaption></figure>
+      <figure class="cita">
+        <blockquote>“Sabíamos em que etapa a vaga estava sem precisar cobrar retorno.”</blockquote>
+        <figcaption>Nome da pessoa · responsável pelo RH</figcaption></figure>
+      <figure class="cita">
+        <blockquote>“Mesmo quando não fui escolhido, recebi uma resposta sobre o processo.”</blockquote>
+        <figcaption>Nome da pessoa · candidato</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- === PERGUNTAS FREQUENTES (manter igual ao JSON-LD acima) === -->
+<section id="perguntas">
+  <div class="wrap">
+    <div class="cab"><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details open><summary>Quanto custa o serviço para a empresa?</summary><p>Depende do tipo e do número de vagas. A proposta chega por escrito, com valor, forma de cobrança e condições de reposição, antes de começarmos a busca.</p></details>
+      <details><summary>Quanto tempo leva para receber candidatos?</summary><p>Varia conforme o perfil e o mercado da região. Depois do alinhamento da vaga, combinamos uma data para a apresentação dos primeiros nomes.</p></details>
+      <details><summary>Candidatos pagam alguma coisa?</summary><p>Não. Quem contrata o serviço é a empresa. No trabalho temporário, a Lei 6.019/1974 proíbe cobrar do trabalhador, mesmo a título de mediação.</p></details>
+      <details><summary>Quanto tempo pode durar um contrato temporário?</summary><p>Pela Lei 6.019/1974, até 180 dias, consecutivos ou não, com prorrogação de até 90 dias se as condições que justificaram o contrato continuarem.</p></details>
+      <details><summary>Como os dados dos candidatos são tratados?</summary><p>São usados para os processos seletivos informados ao candidato, conforme a LGPD. É possível pedir acesso, correção ou exclusão.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- === CONTATO: formulário de 3 campos === -->
+<section id="contato" class="contato">
+  <div class="wrap">
+    <div class="contato-texto">
+      <h2>Qual vaga você precisa preencher?</h2>
+      <p>Conte o cargo e o prazo. Respondemos com as primeiras perguntas e um horário para conversar.</p>
+      <a class="btn btn-zap" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Quero%20uma%20proposta%20de%20recrutamento%20para%20minha%20empresa." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#ico-conversa"/></svg>Pedir proposta pelo WhatsApp</a>
+      
+    </div>
+    <form id="formulario" novalidate>
+      <label for="nome">Nome e empresa<input id="nome" name="nome" autocomplete="name" required></label>
+      <label for="telefone">WhatsApp com DDD<input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label for="vaga">Cargo e prazo<textarea id="vaga" name="vaga" required></textarea></label>
+      <button class="btn btn-enviar" type="submit">Preparar mensagem</button>
+      <p class="nota">Usamos seus dados apenas para responder a este pedido. <!-- ligar à Política de Privacidade (LGPD) --></p>
+      <div id="retorno" role="status" hidden>
+        <p id="retorno-texto"></p>
+        <a id="retorno-link" class="btn btn-zap" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#ico-conversa"/></svg>Abrir no WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- === RODAPÉ === -->
+<footer>
+  <div class="wrap">
+    <p><b>Crivo</b> · Recrutamento e seleção</p>
+    <p>Atendimento em sua cidade e região · Política de Privacidade (a incluir)</p>
+    <p>Registro de trabalho temporário: a preencher pelo cliente, se aplicável</p>
+    <p>Site por <b>ShadOwn Studio</b></p>
+  </div>
+</footer>
+
+<!-- Botão flutuante do WhatsApp (número de exemplo) -->
+<a class="flutuante" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vi%20o%20site%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg aria-hidden="true"><use href="#ico-conversa"/></svg></a>
+
+<script>
+document.documentElement.lang = "pt-BR";
+/* Formulário: nesta demo nada é enviado. Ele monta a mensagem para o WhatsApp.
+   No site real, ligar a um serviço de formulários ou manter este fluxo. */
+var NUMERO = "5500000000000"; /* NÚMERO DE EXEMPLO: substituir */
+document.getElementById("formulario").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var campos = ["nome", "telefone", "vaga"].map(function (id) { return document.getElementById(id); });
+  var vazio = campos.filter(function (c) { return !c.value.trim(); })[0];
+  var caixa = document.getElementById("retorno"),
+      texto = document.getElementById("retorno-texto"),
+      link = document.getElementById("retorno-link");
+  caixa.hidden = false;
+  if (vazio) {
+    texto.textContent = "Preencha o campo “" + vazio.parentNode.firstChild.textContent.trim() + "” para continuar.";
+    link.hidden = true;
+    vazio.focus();
+    return;
+  }
+  var msg = "Olá! Sou " + campos[0].value.trim() + " (" + campos[1].value.trim() + "). Preciso preencher esta vaga: " + campos[2].value.trim();
+  link.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(msg);
+  link.hidden = false;
+  texto.textContent = "Mensagem pronta. Nada foi enviado ainda: nesta demonstração o número é de exemplo.";
+});
+</script>
+<!-- ===== CONFIGURACIÓN DE LA PLANTILLA: cambiá solo estos datos ===== -->
+<script>
+window.NEGOCIO = {
+  nombre: "Crivo",
+  whatsapp: "5500000000000"   // número con código de país, sin + ni espacios
+};
+</script>
+<script>
+(function(){
+  var n = window.NEGOCIO;
+  // Todos los botones de WhatsApp usan el número de arriba
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+    if (a.closest('.sh-sello')) return;
+    a.href = a.href.replace(/wa\.me\/\d*/, 'wa.me/' + n.whatsapp);
+  });
+  // Sombra del encabezado al bajar
+  var h = document.querySelector('header');
+  if (h) addEventListener('scroll', function(){ h.classList.toggle('sh-scrolled', scrollY > 8); }, {passive:true});
+  // Aparición suave de las secciones
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('sh-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('main section, main > article, footer').forEach(function(el, i){ if (i === 0) return; el.classList.add('sh-rev'); io.observe(el); });
+  }
+})();
+</script>
+<!-- Sello de vitrina: borrar este bloque al entregar el sitio al cliente -->
+<div class="sh-sello" role="complementary" aria-label="Plantilla de ShadOwn Studio"><span>Plantilla ShadOwn</span><a href="https://wa.me/5491140962435?text=Ol%C3%A1%20ShadOwn%2C%20quero%20o%20modelo%20crivo" rel="noopener">Quero esta</a><button type="button" aria-label="Cerrar" onclick="this.parentNode.remove()">×</button></div>
+</body>
+</html>

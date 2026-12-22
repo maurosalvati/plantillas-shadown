@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Hacé crecer tu casa con un plan claro | Hornero</title>
+<!--
+  DEMO ShadOwn Studio · Constructoras y estudios de arquitectura · estilo CÁLIDO / COMERCIAL · es-AR
+  EMPRESA FICTICIA. Para adaptarla a un cliente real:
+    1. Colores y tipografías: bloque :root (arriba del <style>).
+    2. Textos: cada sección empieza con un comentario "=== SECCIÓN ===".
+    3. WhatsApp: buscar y reemplazar 5490000000000 (NÚMERO DE EJEMPLO, no existe) en todo el archivo,
+       y también el número visible "+54 9 00 0000-0000" en Contacto.
+    4. Nombre: buscar "Hornero". Zona: buscar "tu zona".
+    5. Reemplazar todo lo marcado "ejemplo – reemplazar por el del cliente".
+    6. Confirmar con el cliente cada promesa comercial marcada "CONFIRMAR".
+    7. Al publicar en el dominio del cliente: pasar title/meta/JSON-LD al <head>, usar <html lang="es-AR">,
+       QUITAR el noindex y la barra de demostración, y enlazar la política de privacidad.
+-->
+<meta name="description" content="Proyecto y obra para ampliar, refaccionar o construir tu casa en tu zona. Presupuesto por escrito y por etapas.">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Hornero | Ampliaciones, refacciones y casas">
+<meta property="og:description" content="Contanos qué querés hacer en tu casa y armamos un plan claro.">
+<meta name="theme-color" content="#5A1C47">
+
+<!-- JSON-LD básico: completar dirección, teléfono y zona SOLO con datos reales.
+     Las preguntas deben coincidir con la sección "PREGUNTAS". -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "GeneralContractor",
+      "name": "Hornero",
+      "description": "Proyecto y obra: ampliaciones, refacciones, casas nuevas, quinchos y galerías.",
+      "knowsAbout": ["Ampliaciones de viviendas", "Refacción de cocinas y baños", "Construcción de casas", "Quinchos y galerías"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"¿La visita y el presupuesto tienen costo?","acceptedAnswer":{"@type":"Answer","text":"Primero charlamos por WhatsApp. Antes de coordinar la visita te decimos si tiene costo y qué incluye, así no hay sorpresas."}},
+        {"@type":"Question","name":"¿Puedo seguir viviendo en casa durante la obra?","acceptedAnswer":{"@type":"Answer","text":"Depende de lo que haya que tocar. Lo vemos en la visita y, cuando se puede, ordenamos la obra por sectores."}},
+        {"@type":"Question","name":"¿Puedo contratar solo el proyecto?","acceptedAnswer":{"@type":"Answer","text":"Sí. Podés contratar el proyecto, la obra o las dos cosas juntas."}},
+        {"@type":"Question","name":"¿Quién se ocupa de los planos y los trámites?","acceptedAnswer":{"@type":"Answer","text":"Un profesional matriculado prepara la documentación que pida tu municipio. En el presupuesto queda escrito qué trámites están incluidos."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+/* Layout: tarjetas de color con bordes redondeados; en el inicio se elige el tipo de obra y
+   el botón arma el mensaje. Portfolio con comparador antes/después. Celular primero. */
+
+/* ============ VARIABLES: ajustá acá colores y tipografías ============ */
+:root{
+  color-scheme: light;                 /* demo de aspecto único (claro y cálido) */
+  --durazno:#FFEBD7;                   /* fondo cálido principal */
+  --crema:#FFF8F0;                     /* superficies claras */
+  --ciruela:#5A1C47;                   /* color de marca: bloques oscuros y títulos */
+  --tinta:#35122B;                     /* texto principal */
+  --tinta-2:#684458;                   /* texto secundario */
+  --mango:#FFB321;                     /* llamado a la acción (con texto oscuro) */
+  --mango-hover:#FFC24D;
+  --coral:#FF8A6B;                     /* acento (con texto oscuro) */
+  --jacaranda:#C9B4F0;                 /* acento suave (con texto oscuro) */
+  --hoja:#B9DDA6;                      /* acento verde (con texto oscuro) */
+  --zap:#0F6B45;                       /* WhatsApp (con texto blanco) */
+  --zap-hover:#0A5335;
+  --sobre-oscuro:#F6DCEB;              /* texto secundario sobre ciruela */
+  --blanco:#FFFFFF;
+  --borde-campo:#8A6A7C;               /* borde de campos (contraste 3:1) */
+  --fuente-titulo:"Gabarito","Trebuchet MS",Arial,sans-serif;
+  --fuente-texto:"Figtree","Segoe UI",Roboto,Arial,sans-serif;
+  --radio:22px;
+  --largura:1140px;
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+body{margin:0;background:var(--durazno);color:var(--tinta);font:400 1.0625rem/1.6 var(--fuente-texto)}
+h1,h2,h3{font-family:var(--fuente-titulo);font-weight:800;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.35rem,8.4vw,4.1rem);letter-spacing:-.018em;color:var(--ciruela)}
+h2{font-size:clamp(1.85rem,5.2vw,2.8rem);letter-spacing:-.012em}
+h3{font-size:1.35rem}
+p{margin:0}
+a{color:inherit}
+svg{max-width:100%}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.wrap{width:100%;max-width:calc(var(--largura) + 40px);margin:0 auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:3.5rem}
+.cab{display:grid;gap:.7rem;max-width:38rem;margin-bottom:2rem}
+.cab p{color:var(--tinta-2);font-size:1.125rem}
+.saltar{position:absolute;left:-999px}
+.saltar:focus{left:12px;top:12px;z-index:50;background:var(--blanco);padding:.5rem .75rem;border-radius:8px}
+/* etiqueta discreta para todo lo que es ejemplo */
+.etiqueta{display:inline-block;font-size:.76rem;font-weight:600;line-height:1.3;color:var(--tinta);
+  background:var(--crema);border:1px dashed var(--tinta-2);border-radius:99px;padding:.18rem .65rem}
+
+/* ============ BOTONES ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;
+  padding:.7rem 1.4rem;border:2px solid var(--tinta);border-radius:99px;
+  font:800 1.08rem/1.2 var(--fuente-titulo);text-decoration:none;cursor:pointer;
+  box-shadow:0 4px 0 var(--tinta);transition:transform .12s,box-shadow .12s,background-color .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--tinta)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-mango{background:var(--mango);color:var(--tinta)}
+.btn-mango:hover{background:var(--mango-hover)}
+.btn-zap{background:var(--zap);color:var(--blanco)}
+.btn-zap:hover{background:var(--zap-hover)}
+
+/* ============ BARRA DE DEMO + ENCABEZADO ============ */
+.aviso{background:var(--tinta);color:var(--blanco);font-size:.84rem;text-align:center}
+.aviso .wrap{padding-block:.45rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--crema);border-bottom:2px solid var(--tinta)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:35;background:var(--crema)}
+.tope{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:70px}
+.marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.22rem/1.05 var(--fuente-titulo);color:var(--ciruela)}
+.marca svg{width:44px;height:44px;flex:none}
+.marca small{display:block;font:600 .76rem/1.3 var(--fuente-texto);color:var(--tinta-2)}
+nav{display:none;gap:1.6rem;font-weight:700}
+nav a{text-decoration:none;padding-block:.5rem;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--coral)}
+.tope .btn{display:none;min-height:44px;font-size:.98rem;padding:.45rem 1.1rem}
+
+/* ============ INICIO ============ */
+.inicio{padding-block:2.25rem 3rem}
+.inicio .wrap{display:grid;gap:2rem}
+.inicio-texto{display:grid;gap:1.2rem;align-content:center;min-width:0}
+.bajada{font-size:1.2rem;color:var(--tinta-2);max-width:34rem}
+/* selector "¿Qué querés hacer?" */
+.selector{background:var(--blanco);border:2px solid var(--tinta);border-radius:var(--radio);padding:1.15rem;display:grid;gap:1rem;min-width:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font:800 1.2rem/1.3 var(--fuente-titulo);padding:0;margin-bottom:.7rem}
+.opciones{display:flex;flex-wrap:wrap;gap:.55rem}
+.opciones label{position:relative;cursor:pointer}
+.opciones input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opciones span{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .95rem;border-radius:99px;
+  border:2px solid var(--borde-campo);font-weight:700;background:var(--blanco)}
+.opciones input:checked + span{background:var(--jacaranda);border-color:var(--tinta)}
+.opciones input:checked + span::before{content:"✓";margin-right:.4rem}
+.opciones input:focus-visible + span{outline:3px solid var(--tinta);outline-offset:3px}
+.selector .btn{width:100%}
+.vista{font-size:.95rem;color:var(--tinta-2)}
+.escena{margin:0;min-width:0;align-self:center}
+.escena svg{display:block;width:100%;height:auto;border:2px solid var(--tinta);border-radius:var(--radio)}
+.escena figcaption{font-size:.85rem;color:var(--tinta-2);padding-top:.6rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+
+/* ============ PROMESAS (confirmar con el cliente) ============ */
+.promesas{background:var(--ciruela);color:var(--blanco)}
+.promesas ul{list-style:none;margin:0;padding:1.5rem 0;display:grid;gap:1.1rem}
+.promesas li{display:grid;grid-template-columns:44px 1fr;gap:.85rem;align-items:center;min-width:0}
+.promesas svg{width:44px;height:44px}
+.promesas b{display:block;font:800 1.1rem/1.3 var(--fuente-titulo)}
+.promesas span{display:block;color:var(--sobre-oscuro);font-size:.97rem;line-height:1.45}
+
+/* ============ SERVICIOS ============ */
+.tarjetas{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}
+.tarjeta{border:2px solid var(--tinta);border-radius:var(--radio);padding:1.5rem;display:grid;gap:.7rem;align-content:start;justify-items:start;min-width:0}
+.tarjeta svg{width:68px;height:68px}
+.tarjeta .pedir{display:inline-flex;align-items:center;min-height:44px;margin-top:.3rem;padding:.35rem 1.05rem;border-radius:99px;
+  background:var(--tinta);color:var(--blanco);font-weight:700;text-decoration:none}
+.tarjeta .pedir:hover{background:var(--ciruela);text-decoration:underline;text-underline-offset:.25em}
+.t-mango{background:var(--mango)} .t-coral{background:var(--coral)}
+.t-jaca{background:var(--jacaranda)} .t-hoja{background:var(--hoja)}
+
+/* ============ PORTFOLIO ============ */
+.trabajos{background:var(--crema);border-block:2px solid var(--tinta)}
+.comparador{margin:0;display:grid;gap:1.1rem;min-width:0}
+.visor{--corte:50%;position:relative;border:2px solid var(--tinta);border-radius:var(--radio);overflow:hidden;aspect-ratio:8/5;max-width:100%}
+.visor > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.visor .despues{clip-path:inset(0 0 0 var(--corte))}
+.visor .linea{position:absolute;top:0;bottom:0;left:var(--corte);width:4px;margin-left:-2px;background:var(--blanco);box-shadow:0 0 0 1px var(--tinta);pointer-events:none}
+.visor .linea::after{content:"‹ ›";position:absolute;top:50%;left:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;background:var(--mango);border:2px solid var(--tinta);font:800 1.3rem/1 var(--fuente-titulo);color:var(--tinta);white-space:nowrap}
+.visor .rotulo{position:absolute;top:12px;padding:.2rem .7rem;border-radius:99px;font-weight:700;font-size:.9rem;background:var(--tinta);color:var(--blanco);pointer-events:none}
+.rotulo.izq{left:12px} .rotulo.der{right:12px}
+.visor input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.visor:focus-within{outline:3px solid var(--tinta);outline-offset:3px}
+.comparador figcaption{display:grid;gap:.55rem;justify-items:start;align-content:center}
+.comparador figcaption p{color:var(--tinta-2)}
+.otros{display:grid;gap:1.5rem;margin-top:2.25rem}
+.obra{margin:0;background:var(--blanco);border:2px solid var(--tinta);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.obra svg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-bottom:2px solid var(--tinta)}
+.obra figcaption{padding:1.15rem 1.25rem 1.35rem;display:grid;gap:.5rem;justify-items:start}
+.obra p{color:var(--tinta-2)}
+
+/* ============ PASOS (hiladas de ladrillos) ============ */
+.hiladas{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;counter-reset:paso}
+.hiladas li{counter-increment:paso;background:var(--crema);border:2px solid var(--tinta);border-radius:14px;padding:1.1rem 1.2rem;
+  display:grid;grid-template-columns:48px 1fr;column-gap:1rem;align-items:start;min-width:0}
+.hiladas li::before{content:counter(paso);grid-row:span 2;width:48px;height:48px;border-radius:12px;background:var(--coral);
+  border:2px solid var(--tinta);display:grid;place-items:center;font:800 1.4rem/1 var(--fuente-titulo)}
+.hiladas p{color:var(--tinta-2)}
+
+/* ============ TESTIMONIOS (ejemplos) ============ */
+.opiniones{background:var(--jacaranda);border-block:2px solid var(--tinta)}
+.opiniones .cab p{color:var(--tinta)}
+.globos{display:grid;gap:1.5rem}
+.globo{margin:0;display:grid;gap:1.1rem;grid-template-rows:1fr auto;min-width:0}
+.globo blockquote{position:relative;margin:0;background:var(--blanco);border:2px solid var(--tinta);border-radius:var(--radio);padding:1.35rem;font-size:1.15rem;line-height:1.5}
+.globo blockquote::after{content:"";position:absolute;left:34px;bottom:-11px;width:18px;height:18px;background:var(--blanco);
+  border-right:2px solid var(--tinta);border-bottom:2px solid var(--tinta);rotate:45deg}
+.globo figcaption{display:grid;grid-template-columns:48px 1fr;gap:.8rem;align-items:center;padding-left:.5rem}
+.inicial{width:48px;height:48px;border-radius:50%;border:2px solid var(--tinta);display:grid;place-items:center;font:800 1.2rem var(--fuente-titulo);background:var(--mango)}
+.globo figcaption b{display:block;line-height:1.35}
+
+/* ============ PREGUNTAS ============ */
+.faq{display:grid;gap:.8rem;max-width:50rem}
+details{background:var(--crema);border:2px solid var(--tinta);border-radius:16px;min-width:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.2rem;font:800 1.12rem/1.35 var(--fuente-titulo);border-radius:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--mango);border:2px solid var(--tinta);display:grid;place-items:center;font-size:1.25rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 1.2rem 1.15rem;color:var(--tinta-2)}
+
+/* ============ CONTACTO ============ */
+.contacto{background:var(--ciruela);color:var(--blanco);border-top:2px solid var(--tinta)}
+.contacto .wrap{display:grid;gap:2.25rem}
+.contacto-texto{display:grid;gap:1.1rem;align-content:start;justify-items:start;min-width:0}
+.contacto-texto p{color:var(--sobre-oscuro);font-size:1.125rem;max-width:30rem}
+.contacto .btn-zap{border-color:var(--blanco);box-shadow:0 4px 0 var(--blanco)}
+.contacto .btn-zap:hover{box-shadow:0 2px 0 var(--blanco)}
+.contacto a:focus-visible{outline-color:var(--mango)}
+.numero{user-select:all;font-weight:700;color:var(--blanco)}
+form{display:grid;gap:1rem;background:var(--crema);color:var(--tinta);border-radius:var(--radio);padding:1.35rem;min-width:0}
+form label{display:grid;gap:.35rem;font-weight:700}
+input[type=text],input[type=tel],textarea{width:100%;font:400 1.0625rem/1.5 var(--fuente-texto);color:var(--tinta);background:var(--blanco);
+  border:2px solid var(--borde-campo);border-radius:12px;padding:.7rem .85rem}
+textarea{resize:vertical;min-height:7rem}
+::placeholder{color:var(--tinta-2);opacity:1}
+.nota{font-size:.9rem;color:var(--tinta-2)}
+#respuesta{display:grid;gap:.8rem;justify-items:start;background:var(--blanco);border:2px solid var(--zap);border-radius:14px;padding:1rem}
+
+/* ============ PIE + BOTÓN FLOTANTE ============ */
+footer{background:var(--tinta);color:var(--sobre-oscuro);font-size:.95rem}
+footer .wrap{padding-block:2rem 6.5rem;display:grid;gap:.5rem}
+footer b{color:var(--blanco)}
+.flotante{position:fixed;z-index:32;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  outline:3px solid var(--blanco)}
+
+/* ============ PANTALLAS MÁS GRANDES ============ */
+@media (min-width:640px){
+  .tope .btn{display:inline-flex}
+  .tarjetas,.otros{grid-template-columns:1fr 1fr}
+  .promesas ul{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:760px){
+  .globos{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:980px){
+  nav{display:flex}
+  .inicio{padding-block:3.5rem 4rem}
+  .inicio .wrap{grid-template-columns:1.02fr .98fr;gap:3rem}
+  .tarjetas{grid-template-columns:repeat(4,1fr)}
+  .tarjeta{grid-template-rows:auto auto 1fr auto}
+  .comparador{grid-template-columns:2fr 1fr;gap:2rem}
+  .hiladas{grid-template-columns:repeat(8,1fr);gap:.8rem}
+  /* ladrillos trabados: cada hilada se corre un lugar */
+  .hiladas li:nth-child(1){grid-column:1 / span 5}
+  .hiladas li:nth-child(2){grid-column:2 / span 5}
+  .hiladas li:nth-child(3){grid-column:3 / span 5}
+  .hiladas li:nth-child(4){grid-column:4 / span 5}
+  .contacto .wrap{grid-template-columns:1fr 1fr;gap:4rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+
+<!-- Ícono genérico de chat, reutilizado en los botones de WhatsApp -->
+<meta name="robots" content="noindex, follow"><!-- plantilla de vitrina: sacar esta línea en el sitio del cliente -->
+<style id="pulido-shadown">
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+a[href*="wa.me"]:hover,button:hover{transform:translateY(-2px)}
+a[href*="wa.me"]:active,button:active{transform:translateY(0)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header.sh-scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.sh-rev{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.sh-rev.sh-in{opacity:1;transform:none}
+.sh-sello{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#1F2F2F;color:#F5FFFA;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.sh-sello a{background:#20B2AA;color:#1F2F2F;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700}
+.sh-sello button{background:none;border:0;color:#F5FFFA;opacity:.6;cursor:pointer;font-size:16px;padding:0 6px}
+@media (max-width:640px){.sh-sello span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sh-rev{opacity:1;transform:none;transition:none}a,button{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/>
+  </symbol>
+</svg>
+
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<!-- === BARRA DE DEMOSTRACIÓN (quitar en el sitio real) === -->
+
+
+<!-- === ENCABEZADO === -->
+<header>
+  <div class="wrap tope">
+    <a class="marca" href="#contenido">
+      <!-- logo provisorio: nido de hornero. Reemplazar por el logo del cliente -->
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#FFB321" stroke="#35122B" stroke-width="2"/><path d="M9 31c0-11 6-19 13-19s13 8 13 19z" fill="#5A1C47"/><path d="M22 31c-1-6 1-11 5-11 3 0 4 5 4 11z" fill="#FFEBD7"/><path d="M7 31h30" stroke="#35122B" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>Hornero<small>Proyecto y obra</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#pasos">Cómo arrancamos</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <!-- NÚMERO DE EJEMPLO: reemplazar 5490000000000 -->
+    <a class="btn btn-mango" href="https://wa.me/5490000000000?text=Hola%2C%20vi%20la%20web%20y%20quiero%20consultar%20por%20mi%20casa." target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#ico-chat"/></svg>Escribinos</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- === INICIO === -->
+<div class="inicio">
+  <div class="wrap">
+    <div class="inicio-texto">
+      <h1>Hacé crecer tu casa con un plan claro</h1>
+      <p class="bajada">Proyectamos y construimos en tu zona. Antes de empezar sabés qué se va a hacer, en qué orden y qué incluye el presupuesto.</p>
+      <div class="selector">
+        <fieldset>
+          <legend>¿Qué querés hacer?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="obra" value="ampliar mi casa" checked><span>Ampliar</span></label>
+            <label><input type="radio" name="obra" value="refaccionar la cocina o el baño"><span>Refaccionar</span></label>
+            <label><input type="radio" name="obra" value="construir una casa nueva"><span>Casa nueva</span></label>
+            <label><input type="radio" name="obra" value="hacer un quincho o una galería"><span>Quincho</span></label>
+          </div>
+        </fieldset>
+        <a id="zap-inicio" class="btn btn-zap" href="https://wa.me/5490000000000?text=Hola%2C%20quiero%20ampliar%20mi%20casa.%20%C2%BFPodemos%20charlar%3F" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#ico-chat"/></svg>Consultar por WhatsApp</a>
+        <p class="vista" aria-live="polite">Tu mensaje: “<span id="vista-mensaje">Hola, quiero ampliar mi casa. ¿Podemos charlar?</span>”</p>
+      </div>
+    </div>
+
+    <!-- Ilustración de portada: reemplazar por una foto real del cliente -->
+    <figure class="escena">
+      <svg viewBox="0 0 640 560" role="img" aria-label="Ilustración de una casa con una planta alta nueva, galería con toldo, un jacarandá florecido y un hornero en el techo">
+        <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC98F"/><stop offset="1" stop-color="#FFF1DE"/></linearGradient></defs>
+        <rect width="640" height="560" fill="url(#cielo)"/>
+        <circle cx="522" cy="112" r="62" fill="#FFB321"/>
+        <!-- jacarandá -->
+        <path d="M92 470c6-70 2-120-8-160M88 380c22-24 38-40 44-70M86 350c-18-20-30-34-34-56" stroke="#5B3A2E" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <g fill="#8F6FD0"><circle cx="52" cy="262" r="48"/><circle cx="112" cy="232" r="56"/><circle cx="158" cy="290" r="40"/><circle cx="40" cy="322" r="30"/></g>
+        <g fill="#C9B4F0"><circle cx="94" cy="214" r="18"/><circle cx="46" cy="252" r="13"/><circle cx="146" cy="272" r="15"/><circle cx="108" cy="268" r="9"/><circle cx="190" cy="430" r="5"/><circle cx="64" cy="462" r="5"/><circle cx="150" cy="478" r="4"/></g>
+        <!-- planta alta nueva -->
+        <rect x="228" y="150" width="272" height="132" fill="#FFB321" stroke="#35122B" stroke-width="4"/>
+        <path d="M212 152 364 92l152 60z" fill="#5A1C47" stroke="#35122B" stroke-width="4" stroke-linejoin="round"/>
+        <g fill="#FFF8F0" stroke="#35122B" stroke-width="4"><rect x="258" y="180" width="72" height="68" rx="36"/><rect x="394" y="184" width="74" height="64" rx="6"/></g>
+        <path d="M294 180v68M258 216h72M431 184v64" stroke="#35122B" stroke-width="3"/>
+        <rect x="214" y="136" width="300" height="160" rx="14" fill="none" stroke="#35122B" stroke-width="3" stroke-dasharray="9 9" opacity=".55"/>
+        <!-- planta baja -->
+        <rect x="206" y="282" width="330" height="188" fill="#FF8A6B" stroke="#35122B" stroke-width="4"/>
+        <g stroke="#35122B" stroke-width="2" opacity=".28"><path d="M206 420h330M206 445h330M240 420v25M300 420v25M360 420v25M420 420v25M480 420v25M270 445v25M330 445v25M390 445v25M450 445v25"/></g>
+        <rect x="244" y="356" width="66" height="114" rx="33" fill="#5A1C47" stroke="#35122B" stroke-width="4"/>
+        <circle cx="294" cy="420" r="5" fill="#FFB321"/>
+        <rect x="348" y="346" width="156" height="86" rx="6" fill="#FFF8F0" stroke="#35122B" stroke-width="4"/>
+        <path d="M400 346v86M452 346v86" stroke="#35122B" stroke-width="3"/>
+        <!-- toldo rayado -->
+        <path d="M334 316h184l16 34H318z" fill="#FFF8F0" stroke="#35122B" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M360 318h26l-7 30h-30zM412 318h26l4 30h-30zM464 318h26l16 30h-30z" fill="#5A1C47"/>
+        <!-- hornero sobre el techo -->
+        <g stroke="#35122B" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M412 104l-24-4 20 16z" fill="#8A4B23"/>
+          <ellipse cx="428" cy="106" rx="22" ry="15" fill="#B56A32"/>
+          <circle cx="447" cy="92" r="11" fill="#B56A32"/>
+          <path d="M456 89l14 3-13 5z" fill="#FFB321"/>
+        </g>
+        <circle cx="450" cy="90" r="2.4" fill="#35122B"/>
+        <path d="M424 121v9M438 119v13" stroke="#35122B" stroke-width="2.5"/>
+        <!-- suelo, macetas -->
+        <path d="M0 468c110-20 210 12 330 2s220-26 310-4v94H0z" fill="#7FB46A" stroke="#35122B" stroke-width="4"/>
+        <path d="M262 472h30l40 88h-120z" fill="#FFE3C2"/>
+        <g stroke="#35122B" stroke-width="3" stroke-linejoin="round">
+          <path d="M556 440h46l-8 42h-30z" fill="#FF8A6B"/>
+          <path d="M579 440c-30-6-34-34-30-42 22 2 30 22 30 42zm0 0c26-10 34-40 28-48-20 6-28 28-28 48z" fill="#3F8654"/>
+        </g>
+        <!-- cartel -->
+        <rect x="226" y="40" width="150" height="40" rx="20" fill="#FFF8F0" stroke="#35122B" stroke-width="3"/>
+        <text x="301" y="66" text-anchor="middle" font-family="Gabarito,Arial,sans-serif" font-weight="800" font-size="19" fill="#35122B">planta nueva</text>
+        <path d="M286 82c-4 20 0 36 12 50" stroke="#35122B" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M288 128l12 6 2-13" stroke="#35122B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <figcaption>Imagen ilustrativa </figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- === PROMESAS (CONFIRMAR con el cliente: dejar solo lo que realmente hace) === -->
+<div class="promesas">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#FFB321"/><path d="M14 11h12l6 6v16H14z" fill="#FFF8F0" stroke="#35122B" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 21h10M18 27h10" stroke="#35122B" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div><b>Presupuesto por escrito</b><span>Separado por etapas, con lo que entra y lo que no.</span></div></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#FF8A6B"/><path d="M11 29c0-8 5-13 11-13s11 5 11 13z" fill="#FFF8F0" stroke="#35122B" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 30h28M19 17v-4h6v4" stroke="#35122B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Profesional a cargo</b><span>Sabés quién es y su matrícula desde el comienzo.</span></div></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#C9B4F0"/><path d="M10 16h6l3-4h6l3 4h6v16H10z" fill="#FFF8F0" stroke="#35122B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="22" cy="23" r="5" fill="none" stroke="#35122B" stroke-width="2.2"/></svg>
+        <div><b>Avances con fotos</b><span>Te mostramos cómo va la obra sin que tengas que preguntar.</span></div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- === SERVICIOS (CONFIRMAR: dejar solo los que ofrece el cliente) === -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="cab"><h2>Elegí por dónde empezar</h2><p>Podés pedir el proyecto, la obra o las dos cosas.</p></div>
+    <ul class="tarjetas">
+      <li class="tarjeta t-mango">
+        <svg viewBox="0 0 68 68" aria-hidden="true"><g stroke="#35122B" stroke-width="3" stroke-linejoin="round"><path d="M10 60V38h48v22z" fill="#FFF8F0"/><path d="M18 38V22h32v16" fill="#FF8A6B"/><path d="M14 22 34 8l20 14z" fill="#5A1C47"/></g></svg>
+        <h3>Ampliaciones</h3><p>Un cuarto más, un estudio o una planta alta sobre lo que ya tenés.</p>
+        <a class="pedir" href="https://wa.me/5490000000000?text=Hola%2C%20quiero%20consultar%20por%20una%20ampliaci%C3%B3n." target="_blank" rel="noopener">Consultar ampliación</a></li>
+      <li class="tarjeta t-coral">
+        <svg viewBox="0 0 68 68" aria-hidden="true"><g stroke="#35122B" stroke-width="3" stroke-linejoin="round"><path d="M10 36h48v24H10z" fill="#FFF8F0"/><path d="M6 30h56v8H6z" fill="#5A1C47"/><path d="M34 38v22" fill="none"/><path d="M22 10h24l6 12H16z" fill="#FFB321"/></g><path d="M26 47v6M42 47v6" stroke="#35122B" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Cocinas y baños</h3><p>Renovamos instalaciones, revestimientos y muebles con un orden pensado.</p>
+        <a class="pedir" href="https://wa.me/5490000000000?text=Hola%2C%20quiero%20refaccionar%20la%20cocina%20o%20el%20ba%C3%B1o." target="_blank" rel="noopener">Consultar refacción</a></li>
+      <li class="tarjeta t-jaca">
+        <svg viewBox="0 0 68 68" aria-hidden="true"><g stroke="#35122B" stroke-width="3" stroke-linejoin="round"><path d="M14 60V30h40v30z" fill="#FFF8F0"/><path d="M8 32 34 10l26 22z" fill="#5A1C47"/><path d="M28 60V44a6 6 0 0 1 12 0v16z" fill="#FFB321"/></g></svg>
+        <h3>Casas nuevas</h3><p>Del terreno a la entrega, con planos, cronograma y un responsable.</p>
+        <a class="pedir" href="https://wa.me/5490000000000?text=Hola%2C%20quiero%20consultar%20por%20una%20casa%20nueva." target="_blank" rel="noopener">Consultar casa nueva</a></li>
+      <li class="tarjeta t-hoja">
+        <svg viewBox="0 0 68 68" aria-hidden="true"><g stroke="#35122B" stroke-width="3" stroke-linejoin="round"><path d="M16 34h36v26H16z" fill="#FF8A6B"/><path d="M26 12h16v22H26z" fill="#FFF8F0"/><path d="M23 44h22v10H23z" fill="#5A1C47"/></g><path d="M28 49h12" stroke="#FFB321" stroke-width="3" stroke-linecap="round"/><path d="M8 60h52" stroke="#35122B" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Quinchos y galerías</h3><p>Parrilla, techo y mesa grande para disfrutar el patio todo el año.</p>
+        <a class="pedir" href="https://wa.me/5490000000000?text=Hola%2C%20quiero%20consultar%20por%20un%20quincho%20o%20galer%C3%ADa." target="_blank" rel="noopener">Consultar quincho</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- === TRABAJOS (todos son de ejemplo) === -->
+<section id="trabajos" class="trabajos">
+  <div class="wrap">
+    <div class="cab"><h2>Antes y después</h2><p>Deslizá sobre la imagen para ver cómo cambia el patio.</p></div>
+
+    <figure class="comparador">
+      <div class="visor" id="visor">
+        <!-- ANTES: reemplazar por foto real -->
+        <svg class="antes" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Antes: patio vacío con paredes gastadas">
+          <rect width="800" height="500" fill="#CFC8C4"/>
+          <rect y="90" width="800" height="270" fill="#AAA09C"/>
+          <g fill="#97887F"><path d="M70 150h120v26H70zM96 180h130v26H96zM76 210h86v26H76zM560 250h150v26H560zM596 280h96v26h-96z"/></g>
+          <path d="M300 90c14 60-20 90 6 150M640 90c-8 40 12 62 2 100" stroke="#857A77" stroke-width="5" fill="none"/>
+          <rect y="360" width="800" height="140" fill="#8E8681"/>
+          <path d="M0 410h800M200 360l-60 140M420 360v140M630 360l60 140" stroke="#7B736F" stroke-width="3"/>
+          <g stroke="#6A625F" stroke-width="9" fill="none" stroke-linecap="round"><path d="M360 300v70h74M434 370v62M366 370v62"/></g>
+          <path d="M92 360c-8-28-26-34-30-34M92 360c2-34 14-44 22-48M92 360c14-18 30-20 36-18M718 366c-6-24-22-28-26-30M718 366c8-28 24-34 30-34" stroke="#6F7561" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M520 360h70l-8 44h-54z" fill="#7A716D"/>
+        </svg>
+        <!-- DESPUÉS: reemplazar por foto real -->
+        <svg class="despues" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Después: quincho con parrilla, pérgola, mesa larga y plantas">
+          <rect width="800" height="500" fill="#FFD9A8"/>
+          <rect y="90" width="800" height="270" fill="#FFF1DE"/>
+          <!-- parrilla de ladrillo -->
+          <path d="M556 360V210h60V96h62v114h60v150z" fill="#D9603F" stroke="#35122B" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="584" y="242" width="126" height="72" rx="36" fill="#35122B"/>
+          <path d="M602 296h90" stroke="#FFF8F0" stroke-width="4"/><path d="M612 306q10-24 18 0M646 308q12-30 22 0" fill="#FFB321"/>
+          <path d="M556 326h182" stroke="#35122B" stroke-width="6"/>
+          <!-- pérgola y luces -->
+          <path d="M40 96h470v20H40zM64 116v244M486 116v244" fill="#9A5B32" stroke="#9A5B32" stroke-width="12"/>
+          <path d="M70 128q104 66 208 8t202 4" stroke="#35122B" stroke-width="3" fill="none"/>
+          <g fill="#FFB321" stroke="#35122B" stroke-width="2"><circle cx="118" cy="153" r="9"/><circle cx="178" cy="164" r="9"/><circle cx="236" cy="153" r="9"/><circle cx="324" cy="153" r="9"/><circle cx="384" cy="165" r="9"/><circle cx="440" cy="154" r="9"/></g>
+          <!-- piso y mesa -->
+          <rect y="360" width="800" height="140" fill="#E8955F"/>
+          <path d="M0 395h800M0 440h800M110 360v35M260 395v45M120 440v60M420 360v35M560 395v45M470 440v60M700 360v35M690 440v60" stroke="#B8663C" stroke-width="3"/>
+          <g stroke="#35122B" stroke-width="4" stroke-linejoin="round">
+            <path d="M150 300h260v22H150z" fill="#B56A32"/><path d="M172 322v94M388 322v94" fill="none" stroke-width="10"/>
+            <path d="M108 262v154M108 344h52v72M452 262v154M452 344h-52v72" fill="none" stroke="#5A1C47" stroke-width="10"/>
+          </g>
+          <path d="M262 300c-14-30 4-46 18-46s30 16 16 46z" fill="#5A1C47"/><circle cx="332" cy="288" r="13" fill="#3F8654"/>
+          <!-- plantas -->
+          <g stroke="#35122B" stroke-width="3" stroke-linejoin="round"><path d="M14 372h62l-10 66H24z" fill="#5A1C47"/><path d="M45 372c-40-8-46-52-40-62 30 2 40 30 40 62zm0 0c32-14 42-60 34-70-26 8-34 40-34 70z" fill="#3F8654"/><path d="M744 390h46l-8 48h-30z" fill="#5A1C47"/><path d="M767 390c-26-6-30-36-26-42 20 2 26 20 26 42zm0 0c20-10 28-40 22-48-16 6-22 28-22 48z" fill="#3F8654"/></g>
+        </svg>
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" id="corte" min="0" max="100" value="50" aria-label="Comparar antes y después: mover para descubrir cada imagen">
+      </div>
+      <figcaption>
+        
+        <h3>De patio olvidado a quincho</h3>
+        <p>Paredes gastadas y un piso que juntaba agua. La propuesta sumó pérgola, parrilla de ladrillo y desagüe resuelto antes del piso nuevo.</p>
+      </figcaption>
+    </figure>
+
+    <div class="otros">
+      <figure class="obra">
+        <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de una cocina abierta con barra y lámparas colgantes">
+          <rect width="480" height="270" fill="#FFE0C7"/><rect y="204" width="480" height="66" fill="#B56A32"/>
+          <rect x="24" y="34" width="150" height="62" rx="8" fill="#5A1C47"/><path d="M99 34v62" stroke="#FFE0C7" stroke-width="3"/>
+          <rect x="24" y="142" width="170" height="82" rx="6" fill="#5A1C47"/><path d="M80 142v82M137 142v82" stroke="#FFE0C7" stroke-width="3"/><rect x="18" y="132" width="182" height="12" rx="3" fill="#FFF8F0"/>
+          <rect x="250" y="156" width="206" height="68" rx="6" fill="#FF8A6B"/><rect x="238" y="146" width="230" height="14" rx="4" fill="#FFF8F0"/>
+          <path d="M302 0v70M406 0v70" stroke="#35122B" stroke-width="3"/><path d="M278 92a24 24 0 0 1 48 0zM382 92a24 24 0 0 1 48 0z" fill="#FFB321"/>
+          <g stroke="#35122B" stroke-width="7" stroke-linecap="round"><path d="M290 196h34M298 198v50M316 198v50M376 196h34M384 198v50M402 198v50"/></g>
+        </svg>
+        <figcaption><h3>Cocina abierta al comedor</h3>
+          <p>Se revisó la pared antes de abrirla y la barra pasó a ser el lugar de encuentro.</p></figcaption>
+      </figure>
+      <figure class="obra">
+        <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de una casa con planta alta agregada y escalera exterior">
+          <rect width="480" height="270" fill="#DCCDF6"/><circle cx="420" cy="52" r="30" fill="#FFB321"/>
+          <rect x="96" y="132" width="250" height="100" fill="#FFF8F0"/><rect x="132" y="58" width="196" height="74" fill="#FF8A6B"/><rect x="120" y="46" width="220" height="14" fill="#5A1C47"/>
+          <g fill="#35122B"><rect x="156" y="76" width="48" height="38" rx="4"/><rect x="250" y="76" width="48" height="38" rx="4"/><rect x="124" y="166" width="68" height="44" rx="4"/><rect x="230" y="162" width="44" height="70" rx="22"/></g>
+          <path d="M422 232h-18v-20h-18v-20h-18v-20h-18v-20h-18v-20h-4" stroke="#5A1C47" stroke-width="9" fill="none"/>
+          <rect y="232" width="480" height="38" fill="#7FB46A"/>
+        </svg>
+        <figcaption><h3>Planta alta con entrada propia</h3>
+          <p>Antes de sumar el piso se estudió la estructura existente. La escalera exterior dio independencia.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- === CÓMO ARRANCAMOS (CONFIRMAR el proceso con el cliente) === -->
+<section id="pasos">
+  <div class="wrap">
+    <div class="cab"><h2>Así arranca tu obra</h2><p>Un ladrillo sobre otro: cada paso se aprueba antes de pasar al siguiente.</p></div>
+    <ol class="hiladas">
+      <li><h3>Charlamos</h3><p>Nos contás la idea por WhatsApp y, si tenés, mandás fotos o un plano.</p></li>
+      <li><h3>Visitamos</h3><p>Medimos, miramos instalaciones y estructura, y escuchamos cómo usás la casa.</p></li>
+      <li><h3>Te presentamos el plan</h3><p>Dibujos, etapas, plazos estimados y presupuesto para decidir con calma.</p></li>
+      <li><h3>Hacemos la obra</h3><p>Avanzamos por etapas, con fotos del avance y una revisión final juntos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- === PRUEBA SOCIAL (ejemplos: publicar solo testimonios reales y autorizados) === -->
+<section class="opiniones" aria-labelledby="t-opiniones">
+  <div class="wrap">
+    <div class="cab"><h2 id="t-opiniones">Lo que cuentan en casa</h2><p>Acá van las palabras de tus clientes, con su permiso.</p></div>
+    <div class="globos">
+      <figure class="globo"><blockquote>“Nos explicaron todo antes de empezar. Pudimos elegir qué hacer primero sin apuro.”</blockquote>
+        <figcaption><span class="inicial" aria-hidden="true">A</span><div><b>Nombre del cliente · ampliación</b></div></figcaption></figure>
+      <figure class="globo"><blockquote>“Las fotos semanales nos dieron mucha tranquilidad mientras trabajábamos fuera de casa.”</blockquote>
+        <figcaption><span class="inicial" aria-hidden="true">B</span><div><b>Nombre del cliente · cocina</b></div></figcaption></figure>
+      <figure class="globo"><blockquote>“El quincho quedó pensado para cómo nos juntamos. Ahora el patio se usa de verdad.”</blockquote>
+        <figcaption><span class="inicial" aria-hidden="true">C</span><div><b>Nombre del cliente · quincho</b></div></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- === PREGUNTAS (mantener igual que el JSON-LD de arriba) === -->
+<section id="preguntas">
+  <div class="wrap">
+    <div class="cab"><h2>Antes de escribirnos</h2></div>
+    <div class="faq">
+      <details open><summary>¿La visita y el presupuesto tienen costo?</summary><p>Primero charlamos por WhatsApp. Antes de coordinar la visita te decimos si tiene costo y qué incluye, así no hay sorpresas.</p></details>
+      <details><summary>¿Puedo seguir viviendo en casa durante la obra?</summary><p>Depende de lo que haya que tocar. Lo vemos en la visita y, cuando se puede, ordenamos la obra por sectores.</p></details>
+      <details><summary>¿Puedo contratar solo el proyecto?</summary><p>Sí. Podés contratar el proyecto, la obra o las dos cosas juntas.</p></details>
+      <details><summary>¿Quién se ocupa de los planos y los trámites?</summary><p>Un profesional matriculado prepara la documentación que pida tu municipio. En el presupuesto queda escrito qué trámites están incluidos.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- === CONTACTO: WhatsApp + formulario de 3 campos === -->
+<section id="contacto" class="contacto">
+  <div class="wrap">
+    <div class="contacto-texto">
+      <h2>¿Arrancamos con tu idea?</h2>
+      <p>Con dos líneas alcanza. Si mandás una foto del lugar, mejor todavía.</p>
+      <a class="btn btn-zap" href="https://wa.me/5490000000000?text=Hola%2C%20quiero%20contarles%20mi%20idea%20y%20mandar%20fotos." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#ico-chat"/></svg>Mandar un WhatsApp</a>
+      <p><span class="numero">+54 9 00 0000-0000</span><br></p>
+    </div>
+    <form id="formulario" novalidate>
+      <label for="nombre">Tu nombre<input type="text" id="nombre" name="nombre" autocomplete="name" required></label>
+      <label for="telefono">Tu WhatsApp<input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required></label>
+      <label for="idea">¿Qué querés hacer?<textarea id="idea" name="idea" placeholder="Por ejemplo: quiero ampliar mi casa" required></textarea></label>
+      <button class="btn btn-mango" type="submit">Preparar mi consulta</button>
+      <div id="respuesta" role="status" hidden>
+        <p id="respuesta-texto"></p>
+        <a id="respuesta-enlace" class="btn btn-zap" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#ico-chat"/></svg>Abrir en WhatsApp</a>
+      </div>
+      <p class="nota">Usamos tus datos solo para responder esta consulta. Política de privacidad a incluir.</p><!-- enlazar la política real (Ley 25.326) -->
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- === PIE === -->
+<footer>
+  <div class="wrap">
+    <p><b>Hornero</b> · Proyecto y obra en tu zona</p>
+    <p>Sitio por <b>ShadOwn Studio</b></p>
+  </div>
+</footer>
+
+<!-- Botón de WhatsApp siempre visible (número de ejemplo). En celular aparece al bajar. -->
+<a id="flotante" class="btn btn-zap flotante" href="https://wa.me/5490000000000?text=Hola%2C%20vi%20la%20web%20y%20quiero%20consultar." target="_blank" rel="noopener">
+  <svg aria-hidden="true"><use href="#ico-chat"/></svg>WhatsApp</a>
+
+<script>
+document.documentElement.lang = "es-AR";
+var NUMERO = "5490000000000"; /* NÚMERO DE EJEMPLO: reemplazar */
+function enlaceZap(mensaje) { return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensaje); }
+
+/* Selector del inicio: actualiza el mensaje de WhatsApp y la sugerencia del formulario */
+document.querySelectorAll('input[name="obra"]').forEach(function (opcion) {
+  opcion.addEventListener("change", function () {
+    var mensaje = "Hola, quiero " + opcion.value + ". ¿Podemos charlar?";
+    document.getElementById("zap-inicio").href = enlaceZap(mensaje);
+    document.getElementById("vista-mensaje").textContent = mensaje;
+    document.getElementById("idea").placeholder = "Por ejemplo: quiero " + opcion.value;
+  });
+});
+
+/* Comparador antes / después */
+var corte = document.getElementById("corte");
+function moverCorte() { document.getElementById("visor").style.setProperty("--corte", corte.value + "%"); }
+corte.addEventListener("input", moverCorte);
+moverCorte();
+
+/* Formulario: en esta demo no se envía nada. Arma el mensaje para WhatsApp. */
+document.getElementById("formulario").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var campos = ["nombre", "telefono", "idea"].map(function (id) { return document.getElementById(id); });
+  var vacio = campos.filter(function (c) { return !c.value.trim(); })[0];
+  var caja = document.getElementById("respuesta"),
+      texto = document.getElementById("respuesta-texto"),
+      enlace = document.getElementById("respuesta-enlace");
+  caja.hidden = false;
+  if (vacio) {
+    texto.textContent = "Completá el campo “" + vacio.parentNode.firstChild.textContent.trim() + "” para seguir.";
+    enlace.hidden = true;
+    vacio.focus();
+    return;
+  }
+  enlace.href = enlaceZap("Hola, soy " + campos[0].value.trim() + " (" + campos[1].value.trim() + "). " + campos[2].value.trim());
+  enlace.hidden = false;
+  texto.textContent = "Tu mensaje está listo. Todavía no se envió nada y en esta demo el número es de ejemplo.";
+});
+
+/* El botón flotante se esconde mientras se ve el botón del inicio o el de contacto, para no taparlos */
+if ("IntersectionObserver" in window) {
+  var visibles = new Set();
+  var observador = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (x) { x.isIntersecting ? visibles.add(x.target) : visibles.delete(x.target); });
+    document.getElementById("flotante").hidden = visibles.size > 0;
+  });
+  [document.getElementById("zap-inicio"), document.getElementById("formulario")].forEach(function (el) { observador.observe(el); });
+}
+</script>
+<!-- ===== CONFIGURACIÓN DE LA PLANTILLA: cambiá solo estos datos ===== -->
+<script>
+window.NEGOCIO = {
+  nombre: "Hornero",
+  whatsapp: "5500000000000"   // número con código de país, sin + ni espacios
+};
+</script>
+<script>
+(function(){
+  var n = window.NEGOCIO;
+  // Todos los botones de WhatsApp usan el número de arriba
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+    if (a.closest('.sh-sello')) return;
+    a.href = a.href.replace(/wa\.me\/\d*/, 'wa.me/' + n.whatsapp);
+  });
+  // Sombra del encabezado al bajar
+  var h = document.querySelector('header');
+  if (h) addEventListener('scroll', function(){ h.classList.toggle('sh-scrolled', scrollY > 8); }, {passive:true});
+  // Aparición suave de las secciones
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('sh-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('main section, main > article, footer').forEach(function(el, i){ if (i === 0) return; el.classList.add('sh-rev'); io.observe(el); });
+  }
+})();
+</script>
+<!-- Sello de vitrina: borrar este bloque al entregar el sitio al cliente -->
+<div class="sh-sello" role="complementary" aria-label="Plantilla de ShadOwn Studio"><span>Plantilla ShadOwn</span><a href="https://wa.me/5491140962435?text=Hola%20ShadOwn%2C%20quiero%20la%20plantilla%20hornero" rel="noopener">La quiero</a><button type="button" aria-label="Cerrar" onclick="this.parentNode.remove()">×</button></div>
+</body>
+</html>
